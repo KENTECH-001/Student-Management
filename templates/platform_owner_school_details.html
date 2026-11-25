@@ -1,0 +1,340 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Details | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'platform_owner_school_details.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="{% url 'platform_owner_dashboard' %}" class="brand">
+            Edu<span>Manage</span>
+            <small>PLATFORM MANAGEMENT</small>
+        </a>
+
+        <div class="header-right">
+            <span class="owner-label">Platform Owner</span>
+
+            <a href="{% url 'platform_owner_dashboard' %}" class="back-link">
+                Back to Overview
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<main class="page-container">
+
+    <div class="page-intro">
+
+        <a href="{% url 'platform_owner_manage_schools' %}" class="breadcrumb-link">
+            ← Back to Registered Schools
+        </a>
+
+        <div class="page-heading">
+            <div>
+                <span class="eyebrow">SCHOOL MANAGEMENT</span>
+                <h1>{{ school.school_name }}</h1>
+                <p>View and manage this school's platform information.</p>
+            </div>
+
+            <span class="status {% if school.is_active %}active{% else %}inactive{% endif %}">
+                {% if school.is_active %}Active{% else %}Inactive{% endif %}
+            </span>
+        </div>
+
+    </div>
+
+    <!-- School Information -->
+    <section class="details-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>School Information</h2>
+                <p>View and update the school's basic information.</p>
+            </div>
+
+            <a href="{% url 'platform_owner_edit_school' school.id %}" class="edit-school-btn">
+                Edit School Information
+            </a>
+        </div>
+
+        <div class="school-profile">
+
+            {% if school.school_logo %}
+                <img src="{{ school.school_logo.url }}" alt="{{ school.school_name }} logo">
+            {% else %}
+                <div class="school-placeholder">
+                    {{ school.school_name|first|upper }}
+                </div>
+            {% endif %}
+
+            <div>
+                <h3>{{ school.school_name }}</h3>
+                <p>Registered: {{ school.date_registered|date:"d M Y" }}</p>
+            </div>
+
+        </div>
+
+        {% if school.school_image %}
+            <div class="school-building-image">
+                <img src="{{ school.school_image.url }}" alt="{{ school.school_name }} building">
+            </div>
+        {% endif %}
+
+    </section>
+
+    <!-- School Contact Information -->
+    <section class="details-card">
+
+        <h2>School Contact Information</h2>
+
+        {% if school.application %}
+
+            <div class="record-row">
+                <strong>School Address</strong>
+                <span>{{ school.application.school_address }}</span>
+            </div>
+
+            <div class="record-row">
+                <strong>Email Address</strong>
+                <span>{{ school.application.email }}</span>
+            </div>
+
+            <div class="record-row">
+                <strong>WhatsApp Number</strong>
+                <span>{{ school.application.whatsapp_number }}</span>
+            </div>
+
+        {% else %}
+
+            <p class="empty-state">
+                No application contact information available.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Domains -->
+    <section class="details-card">
+
+        <h2>School Domains</h2>
+
+        {% for domain in domains %}
+
+            <div class="record-row">
+
+                <div>
+                    <strong>{{ domain.domain }}</strong>
+
+                    <p>
+                        {% if domain.is_primary %}
+                            Primary domain
+                        {% else %}
+                            Additional domain
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="record-status">
+                    {% if domain.is_verified %}
+                        <span class="status active">Verified</span>
+                    {% else %}
+                        <span class="status inactive">Unverified</span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-state">No domains have been added yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Subscriptions -->
+    <section class="details-card">
+
+        <h2>Subscriptions</h2>
+
+        {% for subscription in subscriptions %}
+
+            <div class="record-row">
+
+                <div>
+                    <strong>{{ subscription.get_status_display }}</strong>
+
+                    <p>
+                        {{ subscription.start_date|date:"d M Y" }}
+                        – {{ subscription.expiry_date|date:"d M Y" }}
+                    </p>
+                </div>
+
+                <strong>₦{{ subscription.hosting_fee|floatformat:2 }}</strong>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-state">No subscriptions found.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Payments -->
+    <section class="details-card">
+
+        <h2>Payment History</h2>
+
+        {% for payment in payments %}
+
+            <div class="record-row">
+
+                <div>
+                    <strong>{{ payment.get_payment_type_display }}</strong>
+
+                    <p>
+                        {% if payment.payment_date %}
+                            {{ payment.payment_date|date:"d M Y" }}
+                        {% else %}
+                            Not yet paid
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="payment-info">
+                    <strong>₦{{ payment.amount|floatformat:2 }}</strong>
+
+                    <span class="status {{ payment.status }}">
+                        {{ payment.get_status_display }}
+                    </span>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-state">No payments found.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- School Administrators -->
+    <section class="details-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>School Administrators</h2>
+                <p>Manage administrator access for this school.</p>
+            </div>
+
+            <a
+                href="{% url 'create_school_admin' %}?school={{ school.id }}"
+                class="add-admin-btn"
+            >
+                + Create Administrator
+            </a>
+        </div>
+
+        {% for school_admin in school_admins %}
+
+            <div class="admin-record">
+
+                <div class="admin-info">
+                    <strong>{{ school_admin.user.username }}</strong>
+                    <p>{{ school_admin.user.email }}</p>
+
+                    <span class="admin-label">School Admin</span>
+
+                    {% if school_admin.is_active and school_admin.user.is_active %}
+                        <span class="status active">Active</span>
+                    {% else %}
+                        <span class="status inactive">Inactive</span>
+                    {% endif %}
+                </div>
+
+                <div class="admin-actions">
+
+                    {% if school_admin.is_active and school_admin.user.is_active %}
+
+                        <form method="POST"
+                              action="{% url 'platform_owner_manage_school_admin' school_admin.id %}"
+                              onsubmit="return confirm('Deactivate this administrator?');">
+
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="deactivate">
+
+                            <button type="submit" class="deactivate-admin-btn">
+                                Deactivate
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <form method="POST"
+                              action="{% url 'platform_owner_manage_school_admin' school_admin.id %}"
+                              onsubmit="return confirm('Reactivate this administrator?');">
+
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="activate">
+
+                            <button type="submit" class="activate-admin-btn">
+                                Activate
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                    <form method="POST"
+                          action="{% url 'platform_owner_manage_school_admin' school_admin.id %}"
+                          onsubmit="return confirm('Remove this administrator from the school? Their account will be deactivated.');">
+
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="remove">
+
+                        <button type="submit" class="remove-admin-btn">
+                            Remove
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-state">
+                No school administrators assigned yet.
+            </p>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© {% now "Y" %} EduManage. Platform Management.</p>
+</footer>
+
+</body>
+</html>

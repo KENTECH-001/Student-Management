@@ -1,0 +1,220 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'pricing.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+
+        <a href="{% url 'index' %}" class="logo">
+            Edu<span>Manage</span>
+        </a>
+
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'features' %}">Features</a>
+            <a href="{% url 'pricing' %}" class="active">Pricing</a>
+            <a href="{% url 'school_application' %}">Get Started</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="pricing-hero">
+    <div class="container">
+
+        <span class="eyebrow">SIMPLE AND TRANSPARENT PRICING</span>
+
+        <h1>Everything Your School Needs, With Clear Pricing.</h1>
+
+        <p>
+            Get a dedicated school management platform with transparent
+            setup, hosting and domain costs.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- SETUP PRICE -->
+
+<section class="pricing-section">
+    <div class="container">
+
+        <div class="pricing-heading">
+            <span class="section-label">GET STARTED</span>
+            <h2>Our Setup Package</h2>
+            <p>
+                A one-time setup fee to customise and prepare
+                your school's platform.
+            </p>
+        </div>
+
+        <div class="pricing-card">
+
+            <div class="pricing-card-header">
+                <h3>School Website Setup</h3>
+                <p>One-time payment</p>
+            </div>
+
+            <div class="price">
+                <span>₦</span>100,000
+            </div>
+
+            <p class="price-description">
+                Get your school's dedicated website and management platform.
+            </p>
+
+            <div class="pricing-divider"></div>
+
+            <h4>What's included?</h4>
+
+            <ul>
+                <li>Dedicated school website</li>
+                <li>School name and branding customisation</li>
+                <li>School logo and image setup</li>
+                <li>School admin account setup</li>
+                <li>Teacher and student portal setup</li>
+                <li>Initial platform configuration</li>
+                <li>Technical setup and deployment</li>
+            </ul>
+
+            <a href="{% url 'school_application' %}" class="primary-btn">
+                Apply for Your School
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ADDITIONAL COSTS -->
+
+<section class="additional-costs">
+    <div class="container">
+
+        <div class="pricing-heading">
+            <span class="section-label">ONGOING COSTS</span>
+
+            <h2>Other Costs to Consider</h2>
+
+            <p>
+                These services are separate from the one-time setup fee
+                and are paid when due.
+            </p>
+        </div>
+
+        <div class="cost-grid">
+
+            <div class="cost-card">
+                <div class="cost-icon">🌐</div>
+
+                <h3>Domain Renewal</h3>
+
+                <p>
+                    Your school gets its own domain name.
+                    Domain registration and yearly renewal costs
+                    depend on the domain selected.
+                </p>
+
+                <span>Paid annually</span>
+            </div>
+
+
+            <div class="cost-card">
+                <div class="cost-icon">☁️</div>
+
+                <h3>Website Hosting</h3>
+
+                <p>
+                    Hosting keeps your school's website and
+                    management platform available online.
+                </p>
+
+                <span>Paid annually</span>
+            </div>
+
+
+            <div class="cost-card">
+                <div class="cost-icon">⚙️</div>
+
+                <h3>Additional Customisation</h3>
+
+                <p>
+                    Special features, extra functionality or
+                    modifications requested by your school
+                    are discussed and priced separately.
+                </p>
+
+                <span>Quoted separately</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- IMPORTANT INFORMATION -->
+
+<section class="pricing-note">
+    <div class="container">
+
+        <h2>What Should You Know?</h2>
+
+        <p>
+            The setup fee is a one-time payment. Domain renewal and
+            hosting are separate yearly expenses. We'll explain the
+            applicable costs before proceeding with your school's setup.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+
+<section class="pricing-cta">
+    <div class="container">
+
+        <h2>Ready to Get Started?</h2>
+
+        <p>
+            Give your school its own dedicated digital platform.
+        </p>
+
+        <a href="{% url 'school_application' %}" class="primary-btn">
+            Apply Now
+        </a>
+
+    </div>
+</section>
+
+
+<footer>
+    <div class="container">
+        <p>© 2026 EduManage. All rights reserved.</p>
+    </div>
+</footer>
+
+
+</body>
+</html>

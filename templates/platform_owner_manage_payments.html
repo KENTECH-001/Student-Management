@@ -1,0 +1,228 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments Management | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'platform_owner_manage_payments.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="{% url 'platform_owner_dashboard' %}" class="brand">
+            Edu<span>Manage</span>
+            <small>PLATFORM MANAGEMENT</small>
+        </a>
+
+        <div class="header-right">
+            <span class="owner-label">Platform Owner</span>
+            <a href="{% url 'platform_owner_dashboard' %}" class="back-link">
+                Back to Overview
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<main class="page-container">
+
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">FINANCIAL MANAGEMENT</span>
+            <h1>Payments Management</h1>
+            <p>Monitor and verify payments submitted by schools.</p>
+        </div>
+    </section>
+
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Payment Summary -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">₦</div>
+            <h3>Total Payments</h3>
+            <p>{{ payments|length }}</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✓</div>
+            <h3>Paid Payments</h3>
+            <p>{{ paid_payments_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">◷</div>
+            <h3>Pending Payments</h3>
+            <p>{{ pending_payments_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">!</div>
+            <h3>Failed Payments</h3>
+            <p>{{ failed_payments_count }}</p>
+        </div>
+
+    </section>
+
+    <!-- Payments Table -->
+    <section class="payments-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Payment Records</h2>
+                <p>Review payment history across all schools.</p>
+            </div>
+
+            <span class="record-count">
+                {{ payments|length }} records
+            </span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>School / Application</th>
+                        <th>Payment Type</th>
+                        <th>Payment Method</th>
+                        <th>Amount</th>
+                        <th>Reference</th>
+                        <th>Payment Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for payment in payments %}
+                        <tr>
+
+                            <td class="school-name">
+                                {% if payment.school %}
+                                    {{ payment.school.school_name }}
+                                {% elif payment.application %}
+                                    {{ payment.application.school_name }}
+                                {% else %}
+                                    Unknown
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ payment.get_payment_type_display }}
+                            </td>
+
+                            <td>
+                                {{ payment.get_payment_method_display }}
+                            </td>
+
+                            <td class="amount">
+                                ₦{{ payment.amount|floatformat:2 }}
+                            </td>
+
+                            <td class="reference">
+                                {% if payment.reference %}
+                                    {{ payment.reference }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if payment.payment_date %}
+                                    {{ payment.payment_date|date:"d M Y, h:i A" }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="status {{ payment.status }}">
+                                    {{ payment.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td class="action-cell">
+
+                                {% if payment.status == 'pending' %}
+
+                                    <form method="POST"
+                                          action="{% url 'platform_owner_verify_payment' payment.id %}">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                name="action"
+                                                value="mark_paid"
+                                                class="verify-btn"
+                                                onclick="return confirm('Have you independently confirmed that this payment was received?');">
+                                            Verify Payment
+                                        </button>
+
+                                        <button type="submit"
+                                                name="action"
+                                                value="mark_failed"
+                                                class="failed-btn"
+                                                onclick="return confirm('Are you sure you want to mark this payment as failed?');">
+                                            Mark as Failed
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    <span class="no-action">
+                                        No action available
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="8" class="empty-state">
+                                <div class="empty-icon">₦</div>
+                                <h3>No payment records found</h3>
+                                <p>Payment records will appear here when available.</p>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© {% now "Y" %} EduManage. Platform Management.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Ticket Details | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'platform_owner_support_ticket_details.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="{% url 'platform_owner_dashboard' %}" class="brand">
+            Edu<span>Manage</span>
+            <small>PLATFORM MANAGEMENT</small>
+        </a>
+
+        <div class="header-right">
+            <span class="owner-label">Platform Owner</span>
+
+            <a href="{% url 'platform_owner_dashboard' %}" class="back-link">
+                Back to Overview
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<main class="page-container">
+
+    <header class="page-header">
+        <a href="{% url 'platform_owner_manage_support' %}" class="return-link">
+            ← Back to Support Tickets
+        </a>
+
+        <div class="page-intro">
+            <span class="eyebrow">SUPPORT MANAGEMENT</span>
+            <h1>Support Ticket Details</h1>
+            <p>Review and respond to this school's support request.</p>
+        </div>
+    </header>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p class="alert {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="ticket-card">
+
+        <div class="ticket-heading">
+            <div>
+                <h2>{{ ticket.subject }}</h2>
+                <p>{{ ticket.school.school_name }}</p>
+            </div>
+
+            <span class="status {{ ticket.status|lower }}">
+                {{ ticket.get_status_display }}
+            </span>
+        </div>
+
+        <div class="ticket-meta">
+
+            <div>
+                <span>Priority</span>
+                <strong class="priority {{ ticket.priority|lower }}">
+                    {{ ticket.get_priority_display }}
+                </strong>
+            </div>
+
+            <div>
+                <span>Date Submitted</span>
+                <strong>{{ ticket.date_created|date:"M d, Y - h:i A" }}</strong>
+            </div>
+
+            <div>
+                <span>Last Updated</span>
+                <strong>{{ ticket.date_updated|date:"M d, Y - h:i A" }}</strong>
+            </div>
+
+        </div>
+
+        <div class="ticket-message">
+            <h3>School's Message</h3>
+            <p>{{ ticket.message|linebreaksbr }}</p>
+        </div>
+
+    </section>
+
+    <section class="conversation-card">
+
+        <div class="section-heading">
+            <h2>Conversation History</h2>
+            <p>Messages exchanged between the school and EduManage Support.</p>
+        </div>
+
+        {% for reply in replies %}
+            <div class="reply {% if reply.is_from_platform %}platform-reply{% else %}school-reply{% endif %}">
+
+                <div class="reply-header">
+                    <strong>
+                        {% if reply.is_from_platform %}
+                            EduManage Support
+                        {% else %}
+                            {{ reply.sender.get_full_name|default:reply.sender.username }}
+                        {% endif %}
+                    </strong>
+
+                    <span>{{ reply.date_created|date:"M d, Y - h:i A" }}</span>
+                </div>
+
+                <p>{{ reply.message|linebreaksbr }}</p>
+
+            </div>
+
+        {% empty %}
+            <div class="empty-state">
+                <p>No replies have been sent for this ticket yet.</p>
+            </div>
+        {% endfor %}
+
+    </section>
+
+    <section class="reply-card">
+
+        <h2>Send a Reply</h2>
+        <p>Write a response to the school about this support request.</p>
+
+        <form method="POST" action="{% url 'platform_owner_reply_support_ticket' ticket.id %}">
+            {% csrf_token %}
+
+            <textarea
+                name="message"
+                rows="6"
+                placeholder="Write your reply here..."
+                required
+            ></textarea>
+
+            <button type="submit">Send Reply</button>
+        </form>
+
+    </section>
+
+    <section class="status-card">
+
+        <h2>Update Ticket Status</h2>
+        <p>Change the current status of this support request.</p>
+
+        <form method="POST" action="{% url 'platform_owner_update_support_status' ticket.id %}">
+            {% csrf_token %}
+
+            <select name="status" required>
+                <option value="open" {% if ticket.status == 'open' %}selected{% endif %}>
+                    Open
+                </option>
+
+                <option value="in_progress" {% if ticket.status == 'in_progress' %}selected{% endif %}>
+                    In Progress
+                </option>
+
+                <option value="resolved" {% if ticket.status == 'resolved' %}selected{% endif %}>
+                    Resolved
+                </option>
+            </select>
+
+            <button type="submit">Update Status</button>
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© {% now "Y" %} EduManage. Platform Management.</p>
+</footer>
+
+</body>
+</html>

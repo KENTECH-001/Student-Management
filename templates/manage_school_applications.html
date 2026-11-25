@@ -1,0 +1,246 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Applications | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'manage_school_applications.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="{% url 'platform_owner_dashboard' %}" class="brand">
+            Edu<span>Manage</span>
+            <small>PLATFORM MANAGEMENT</small>
+        </a>
+
+        <div class="header-right">
+            <span class="owner-label">Platform Owner</span>
+
+            <a href="{% url 'platform_owner_dashboard' %}" class="back-link">
+                Back to Overview
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<main class="page-container">
+
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">APPLICATION MANAGEMENT</span>
+
+            <h1>School Applications</h1>
+
+            <p>
+                Review, approve and manage incoming school applications.
+            </p>
+        </div>
+
+        <div class="application-total">
+            <span>Total applications</span>
+            <strong>{{ applications|length }}</strong>
+        </div>
+    </section>
+
+
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <section class="applications-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>All Applications</h2>
+                <p>Review applications submitted by schools.</p>
+            </div>
+
+            <span class="application-count">
+                {{ applications|length }} Applications
+            </span>
+        </div>
+
+
+        <div class="table-wrapper">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>School Name</th>
+                        <th>Contact Person</th>
+                        <th>Email</th>
+                        <th>Payment Method</th>
+                        <th>Amount</th>
+                        <th>Date Submitted</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for application in applications %}
+
+                        <tr>
+
+                            <td>
+                                <strong class="school-name">
+                                    {{ application.school_name }}
+                                </strong>
+                            </td>
+
+                            <td>{{ application.contact_name }}</td>
+
+                            <td>{{ application.email }}</td>
+
+                            <td>
+                                {{ application.get_payment_method_display }}
+                            </td>
+
+                            <td>
+                                ₦{{ application.quoted_amount|floatformat:2 }}
+                            </td>
+
+                            <td>
+                                {{ application.date_submitted|date:"d M Y" }}
+                            </td>
+
+                            <td>
+                                <span class="status {{ application.status }}">
+                                    {{ application.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="action-buttons">
+
+                                    <a href="{% url 'platform_owner_application_details' application.id %}"
+                                       class="view-btn">
+                                        View
+                                    </a>
+
+
+                                    {% if application.status == 'pending' %}
+
+                                        <form method="POST">
+                                            {% csrf_token %}
+
+                                            <input type="hidden" name="application_id"
+                                                   value="{{ application.id }}">
+
+                                            <input type="hidden" name="action"
+                                                   value="approve">
+
+                                            <button type="submit" class="approve-btn">
+                                                Approve
+                                            </button>
+                                        </form>
+
+
+                                        <form method="POST"
+                                              onsubmit="return confirm('Are you sure you want to reject this application?');">
+
+                                            {% csrf_token %}
+
+                                            <input type="hidden" name="application_id"
+                                                   value="{{ application.id }}">
+
+                                            <input type="hidden" name="action"
+                                                   value="reject">
+
+                                            <button type="submit" class="reject-btn">
+                                                Reject
+                                            </button>
+                                        </form>
+
+
+                                    {% elif application.status == 'approved' %}
+
+                                        <form method="POST"
+                                              action="{% url 'activate_school' %}"
+                                              onsubmit="return confirm('Register this school?');">
+
+                                            {% csrf_token %}
+
+                                            <input type="hidden" name="application_id"
+                                                   value="{{ application.id }}">
+
+                                            <button type="submit" class="approve-btn">
+                                                Register School
+                                            </button>
+                                        </form>
+
+
+                                    {% elif application.status == 'registered' %}
+
+                                        <span class="registered-label">
+                                            School Registered
+                                        </span>
+
+
+                                    {% elif application.status == 'rejected' %}
+
+                                        <span class="rejected-label">
+                                            Application Rejected
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="8" class="empty-state">
+                                <div class="empty-icon">📋</div>
+
+                                <h3>No applications yet</h3>
+
+                                <p>
+                                    School applications will appear here when submitted.
+                                </p>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+    <p>© {% now "Y" %} EduManage. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create School Admin | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'create_school_admin.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">Edu<span>Manage</span></div>
+
+        <nav class="sidebar-nav">
+            <a href="{% url 'platform_owner_dashboard' %}">Dashboard</a>
+            <a href="{% url 'manage_school_applications' %}">School Applications</a>
+            <a href="{% url 'platform_owner_manage_schools' %}" class="active">Registered Schools</a>
+            <a href="{% url 'platform_owner_manage_domains' %}">Domains</a>
+            <a href="{% url 'platform_owner_manage_payments' %}">Payments</a>
+            <a href="{% url 'platform_owner_manage_subscriptions' %}">Subscriptions</a>
+            <a href="{% url 'platform_owner_manage_support' %}">Support Tickets</a>
+            <a href="{% url 'platform_owner_activity_logs' %}">Activity Logs</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <a href="{% url 'platform_owner_manage_schools' %}" class="back-link">
+                    ← Back to Registered Schools
+                </a>
+
+                <h1>Create School Administrator</h1>
+                <p>Create the first administrator account for a registered school.</p>
+            </div>
+        </header>
+
+        <!-- Messages -->
+        {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Form Card -->
+        <section class="form-card">
+
+            <div class="form-heading">
+                <div class="heading-icon">+</div>
+
+                <div>
+                    <h2>Administrator Details</h2>
+                    <p>Enter the account information below.</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Temporary Login Information</strong>
+                <p>
+                    EduManage will automatically generate a temporary password
+                    and send the login details to the administrator's email address.
+                    The administrator must change the password after logging in.
+                </p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="school">Select School</label>
+
+                    <select name="school" id="school" required>
+                        <option value="">Choose a school</option>
+
+                        {% for school in schools %}
+                        <option value="{{ school.id }}"
+                        {% if school.id|stringformat:"s" == selected_school_id %}selected{% endif %}>
+                        {{ school.school_name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        id="username"
+                        placeholder="Enter administrator username"
+                        maxlength="150"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        placeholder="Enter administrator email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'platform_owner_manage_schools' %}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="submit-btn">
+                        Create Administrator
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+```

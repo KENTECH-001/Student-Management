@@ -1,0 +1,161 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Logs | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'platform_owner_activity_logs.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="{% url 'platform_owner_dashboard' %}" class="brand">
+            Edu<span>Manage</span>
+            <small>PLATFORM MANAGEMENT</small>
+        </a>
+
+        <div class="header-right">
+            <span class="owner-label">Platform Owner</span>
+
+            <a href="{% url 'platform_owner_dashboard' %}" class="back-link">
+                Back to Overview
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<main class="page-container">
+
+    <section class="page-intro">
+        <span class="eyebrow">PLATFORM MONITORING</span>
+        <h1>Activity Logs</h1>
+        <p>Monitor important activities performed across the EduManage platform.</p>
+    </section>
+
+    <section class="logs-container">
+
+        <div class="section-heading">
+            <div>
+                <h2>Platform Activity History</h2>
+                <p>A record of activities across registered schools and the platform.</p>
+            </div>
+
+            <span class="activity-count">
+                {{ page_obj.paginator.count }} Activities
+            </span>
+        </div>
+
+        {% if logs %}
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>School</th>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Description</th>
+                            <th>Date &amp; Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for log in logs %}
+                            <tr>
+
+                                <td class="school-cell">
+                                    {% if log.school %}
+                                        {{ log.school.school_name }}
+                                    {% else %}
+                                        Platform
+                                    {% endif %}
+                                </td>
+
+                                <td class="user-cell">
+                                    {% if log.user %}
+                                        {{ log.user.get_full_name|default:log.user.username }}
+                                    {% else %}
+                                        Platform System
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <span class="action-label">
+                                        {{ log.action }}
+                                    </span>
+                                </td>
+
+                                <td class="description">
+                                    {{ log.description }}
+                                </td>
+
+                                <td class="date">
+                                    {{ log.date_created|date:"M d, Y" }}
+                                    <small>{{ log.date_created|date:"h:i A" }}</small>
+                                </td>
+
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- Pagination -->
+            {% if page_obj.has_other_pages %}
+                <div class="pagination">
+
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}" class="page-btn">
+                            Previous
+                        </a>
+                    {% else %}
+                        <span class="page-btn disabled">Previous</span>
+                    {% endif %}
+
+                    <span class="page-info">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}" class="page-btn">
+                            Next
+                        </a>
+                    {% else %}
+                        <span class="page-btn disabled">Next</span>
+                    {% endif %}
+
+                </div>
+            {% endif %}
+
+        {% else %}
+
+            <div class="empty-state">
+                <div class="empty-icon">↗</div>
+                <h3>No Activities Yet</h3>
+                <p>Platform activities will appear here when they are recorded.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© {% now "Y" %} EduManage. Platform Management.</p>
+</footer>
+
+</body>
+</html>

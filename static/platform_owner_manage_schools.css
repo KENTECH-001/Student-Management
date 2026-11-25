@@ -1,0 +1,428 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f8fc;
+    color: #172b43;
+}
+
+/* Header */
+.site-header {
+    background: #102b50;
+    padding: 0 6%;
+    box-shadow: 0 3px 12px rgba(16, 43, 80, 0.08);
+}
+
+.header-inner {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.brand span {
+    color: #13a89e;
+}
+
+.brand small {
+    display: block;
+    color: #a9bbd0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 3px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.owner-label {
+    color: #d4e0ed;
+    font-size: 13px;
+}
+
+.back-link {
+    background: #13a89e;
+    color: #fff;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    background: #0f8f87;
+}
+
+/* Page */
+.page-container {
+    max-width: 1250px;
+    width: 90%;
+    margin: 45px auto 60px;
+}
+
+.page-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #13a89e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.page-intro h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 32px;
+    color: #102b50;
+    margin: 10px 0;
+}
+
+.page-intro p {
+    color: #627187;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.school-total {
+    background: #fff;
+    border: 1px solid #e7edf4;
+    border-radius: 10px;
+    padding: 18px 24px;
+    min-width: 190px;
+    box-shadow: 0 4px 15px rgba(16, 43, 80, 0.04);
+}
+
+.school-total span {
+    display: block;
+    color: #627187;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.school-total strong {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    color: #102b50;
+}
+
+/* Directory */
+.directory-section {
+    background: #fff;
+    border: 1px solid #e7edf4;
+    border-radius: 13px;
+    padding: 28px;
+    box-shadow: 0 4px 18px rgba(16, 43, 80, 0.04);
+}
+
+.directory-header {
+    margin-bottom: 24px;
+}
+
+.directory-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    color: #102b50;
+    margin-bottom: 6px;
+}
+
+.directory-header p {
+    color: #627187;
+    font-size: 13px;
+}
+
+/* Search and filters */
+.directory-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 23px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 320px;
+    max-width: 100%;
+    padding: 0 14px;
+    border: 1px solid #e7edf4;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.search-box span {
+    color: #627187;
+    font-size: 22px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    color: #172b43;
+}
+
+.search-box:focus-within {
+    border-color: #13a89e;
+    box-shadow: 0 0 0 3px rgba(19, 168, 158, 0.09);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: #f5f8fc;
+    color: #627187;
+    border: 1px solid #e7edf4;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #13a89e;
+    border-color: #13a89e;
+    color: #fff;
+}
+
+/* Table */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead {
+    background: #f5f8fc;
+}
+
+th {
+    color: #627187;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    padding: 16px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 17px 16px;
+    border-bottom: 1px solid #e7edf4;
+    color: #475569;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #f9fbfd;
+}
+
+/* School identity */
+.school-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.school-logo {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #e5f6f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.school-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.school-logo span {
+    color: #0d827b;
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.school-identity strong {
+    display: block;
+    color: #102b50;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.school-identity small {
+    color: #8492a6;
+    font-size: 11px;
+}
+
+/* Status */
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 45px 20px !important;
+    color: #8492a6;
+}
+
+.empty-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    color: #102b50;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.empty-state p {
+    font-size: 13px;
+}
+
+/* Footer */
+.directory-footer {
+    padding-top: 18px;
+    color: #8492a6;
+    font-size: 12px;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 1px solid #e7edf4;
+    color: #8492a6;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .site-header {
+        padding: 0 5%;
+    }
+
+    .header-inner {
+        min-height: 75px;
+    }
+
+    .owner-label {
+        display: none;
+    }
+
+    .page-container {
+        width: 92%;
+        margin-top: 30px;
+    }
+
+    .page-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-intro h1 {
+        font-size: 27px;
+    }
+
+    .directory-section {
+        padding: 20px 15px;
+    }
+
+    .directory-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand {
+        font-size: 19px;
+    }
+
+    .back-link {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .page-intro h1 {
+        font-size: 24px;
+    }
+
+    .filter-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .filter-btn {
+        padding: 10px 6px;
+        font-size: 11px;
+    }
+}

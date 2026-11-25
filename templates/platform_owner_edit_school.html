@@ -1,0 +1,151 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit School Information | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'platform_owner_edit_school.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">Edu<span>Manage</span></div>
+
+        <nav class="sidebar-nav">
+            <a href="{% url 'platform_owner_dashboard' %}">Dashboard</a>
+            <a href="{% url 'manage_school_applications' %}">School Applications</a>
+            <a href="{% url 'platform_owner_manage_schools' %}" class="active">Registered Schools</a>
+            <a href="{% url 'platform_owner_manage_domains' %}">Domains</a>
+            <a href="{% url 'platform_owner_manage_payments' %}">Payments</a>
+            <a href="{% url 'platform_owner_manage_subscriptions' %}">Subscriptions</a>
+            <a href="{% url 'platform_owner_manage_support' %}">Support Tickets</a>
+            <a href="{% url 'platform_owner_activity_logs' %}">Activity Logs</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <a href="{% url 'platform_owner_school_details' school.id %}" class="back-link">
+                    ← Back to School Details
+                </a>
+
+                <h1>Edit School Information</h1>
+                <p>Update the basic information and branding for {{ school.school_name }}.</p>
+            </div>
+        </header>
+
+        <!-- Messages -->
+        {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <section class="form-card">
+
+            <div class="form-heading">
+                <div class="heading-icon">✎</div>
+                <div>
+                    <h2>School Details</h2>
+                    <p>Update the school's name and images below.</p>
+                </div>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- School Name -->
+                <div class="form-group">
+                    <label for="school_name">School Name</label>
+                    <input
+                        type="text"
+                        name="school_name"
+                        id="school_name"
+                        value="{{ school.school_name }}"
+                        placeholder="Enter school name"
+                        maxlength="255"
+                        required
+                    >
+                </div>
+
+                <!-- Current Logo -->
+                <div class="form-group">
+                    <label>Current School Logo</label>
+
+                    {% if school.school_logo %}
+                        <div class="current-image">
+                            <img src="{{ school.school_logo.url }}" alt="Current school logo">
+                        </div>
+                    {% else %}
+                        <p class="no-image">No school logo uploaded.</p>
+                    {% endif %}
+
+                    <label for="school_logo" class="upload-label">Upload New Logo</label>
+                    <input
+                        type="file"
+                        name="school_logo"
+                        id="school_logo"
+                        accept="image/*"
+                    >
+                    <small>Leave empty to keep the existing logo.</small>
+                </div>
+
+                <!-- Current School Image -->
+                <div class="form-group">
+                    <label>Current School Building Image</label>
+
+                    {% if school.school_image %}
+                        <div class="current-image building-image">
+                            <img src="{{ school.school_image.url }}" alt="Current school building">
+                        </div>
+                    {% else %}
+                        <p class="no-image">No school building image uploaded.</p>
+                    {% endif %}
+
+                    <label for="school_image" class="upload-label">Upload New Building Image</label>
+                    <input
+                        type="file"
+                        name="school_image"
+                        id="school_image"
+                        accept="image/*"
+                    >
+                    <small>Leave empty to keep the existing image.</small>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'platform_owner_school_details' school.id %}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="submit-btn">
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -5,191 +6,323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduManage Academy</title>
+    <title>EduManage | Smart School Management</title>
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
-
 <body>
 
     <!-- Navigation -->
     <header class="navbar">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">🎓</span>
-            <span>EduManage <small>Academy</small></span>
-        </a>
+        <div class="container nav-container">
+            <a href="{% url 'index' %}" class="logo">Edu<span>Manage</span></a>
 
-        <nav>
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About Us</a>
-            <a href="#academics">Academics</a>
-            <a href="#contact">Contact</a>
-        </nav>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="{% url 'features' %}">Features</a>
+                <a href="{% url 'how_it_works' %}">How It Works</a>
+                <a href="{% url 'pricing' %}">Pricing</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </nav>
 
-        <div class="nav-buttons">
-            <a href="{% url 'role' %}" class="login-btn">Login</a>
+            <div class="nav-actions">
+                <a href="{% url 'login_school_admin' %}" class="login-btn">Login</a>
+                <a href="{% url 'school_application' %}" class="nav-cta">Get Started</a>
+            </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
+    <main>
 
-        <div class="hero-text">
-            <span class="welcome">🎓 Welcome to EduManage Academy</span>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container hero-container">
 
-            <h1>
-                Building Bright
-                <span>Futures, Together</span>
-            </h1>
+                <div class="hero-content">
+                    <span class="hero-label">SMARTER SCHOOL MANAGEMENT</span>
 
-            <p>
-                At EduManage Academy, we provide a supportive
-                and inspiring environment where students learn,
-                grow and achieve their dreams. We are committed
-                to excellence in education and character development.
-            </p>
+                    <h1>
+                        Manage Your School
+                        <span>With Confidence.</span>
+                    </h1>
 
-            <div class="hero-buttons">
-                <a href="{% url 'register_admin' %}" class="primary-btn">
-                    Create Account <span>→</span>
+                    <p>
+                        Simplify your school's daily operations with one
+                        powerful platform for managing students, teachers,
+                        attendance, academic results and more.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="{% url 'school_application' %}" class="primary-btn">
+                            Get Started
+                        </a>
+                        <a href="{% url 'features' %}" class="secondary-btn">
+                            Explore Features
+                        </a>
+                    </div>
+
+                    <div class="hero-note">
+                        <span>✓</span>
+                        Built to make school administration easier.
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="dashboard-preview">
+                        <div class="preview-header">
+                            <span>School Dashboard</span>
+                            <span class="status-dot">●</span>
+                        </div>
+
+                        <div class="preview-welcome">
+                            <h3>Welcome Back!</h3>
+                            <p>Here's an overview of your school.</p>
+                        </div>
+
+                        <div class="preview-stats">
+                            <div class="stat-card">
+                                <span>Students</span>
+                                <strong>1,250</strong>
+                            </div>
+
+                            <div class="stat-card">
+                                <span>Teachers</span>
+                                <strong>48</strong>
+                            </div>
+
+                            <div class="stat-card">
+                                <span>Classes</span>
+                                <strong>24</strong>
+                            </div>
+                        </div>
+
+                        <div class="preview-bottom">
+                            <div class="preview-line"></div>
+                            <div class="preview-line short"></div>
+                            <div class="preview-line"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features section" id="features">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span>OUR FEATURES</span>
+                    <h2>Everything Your School Needs</h2>
+                    <p>
+                        Manage important school activities from one
+                        organised and easy-to-use platform.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+
+                    <article class="feature-card">
+                        <div class="feature-icon">👨‍🎓</div>
+                        <h3>Student Management</h3>
+                        <p>
+                            Keep student information, class assignments
+                            and academic records organised.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">👩‍🏫</div>
+                        <h3>Teacher Management</h3>
+                        <p>
+                            Manage teacher accounts, class assignments
+                            and subject responsibilities.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h3>Attendance Tracking</h3>
+                        <p>
+                            Record and monitor student attendance
+                            conveniently.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Academic Results</h3>
+                        <p>
+                            Upload, organise and access students'
+                            academic performance.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Class & Subject Management</h3>
+                        <p>
+                            Organise classes, subjects and teacher
+                            assignments in one place.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🗓️</div>
+                        <h3>School Timetable</h3>
+                        <p>
+                            Upload and share class timetables with
+                            teachers and students.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works section" id="how-it-works">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span>GET STARTED</span>
+                    <h2>Getting Your School Online Is Simple</h2>
+                    <p>
+                        Three straightforward steps to get your school's
+                        management platform ready.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+                        <span class="step-number">01</span>
+                        <h3>Submit Your Application</h3>
+                        <p>
+                            Provide your school information and choose
+                            the service package you need.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">02</span>
+                        <h3>We Set Up Your Platform</h3>
+                        <p>
+                            Your school's name, branding and domain
+                            are configured for your institution.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">03</span>
+                        <h3>Start Managing Your School</h3>
+                        <p>
+                            Access your platform and manage your
+                            school's daily academic activities.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="pricing section" id="pricing">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span>SIMPLE PRICING</span>
+                    <h2>Invest in Better School Management</h2>
+                    <p>
+                        Get a dedicated school platform with setup
+                        and ongoing technical support.
+                    </p>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>School Platform Setup</h3>
+                    <p class="pricing-description">
+                        A customised school management platform
+                        for your institution.
+                    </p>
+
+                    <div class="price">
+                        <span>₦</span>100,000
+                    </div>
+
+                    <p class="price-caption">One-time setup fee</p>
+
+                    <div class="pricing-divider"></div>
+
+                    <ul>
+                        <li>✓ Dedicated school platform</li>
+                        <li>✓ School name and branding</li>
+                        <li>✓ Custom domain configuration</li>
+                        <li>✓ Student and teacher management</li>
+                        <li>✓ Attendance and results management</li>
+                        <li>✓ Initial technical setup</li>
+                    </ul>
+
+                    <p class="pricing-note">
+                        Domain renewal and hosting are billed separately
+                        on a yearly basis.
+                    </p>
+
+                    <a href="{% url 'school_application' %}" class="primary-btn">
+                        Apply for Your School
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact section" id="contact">
+            <div class="container contact-container">
+
+                <div>
+                    <span class="contact-label">LET'S GET STARTED</span>
+                    <h2>Ready to Simplify Your School Management?</h2>
+                    <p>
+                        Take the next step towards a more organised
+                        school administration system.
+                    </p>
+                </div>
+
+                <a href="{% url 'school_application' %}" class="primary-btn">
+                    Get Started Today
                 </a>
 
-                <a href="#about" class="secondary-btn">
-                    Learn More →
-                </a>
             </div>
+        </section>
 
-            <div class="school-stats">
-                <div>
-                    <h3>500+</h3>
-                    <p>Students</p>
-                </div>
-
-                <div>
-                    <h3>30+</h3>
-                    <p>Teachers</p>
-                </div>
-
-                <div>
-                    <h3>15+</h3>
-                    <p>Years of Excellence</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="hero-images">
-            <img
-                src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85"
-                alt="School building"
-                class="building-img"
-            >
-
-            <div class="image-label">
-                <span>🏫</span>
-                <div>
-                    <h4>A Place to Learn and Grow</h4>
-                    <p>Inspiring excellence every day</p>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="section-heading">
-            <span>ABOUT OUR SCHOOL</span>
-            <h2>Education That Shapes the Future</h2>
-            <p>
-                We believe every child deserves the opportunity
-                to discover their potential and become a leader.
-            </p>
-        </div>
-
-        <div class="about-content">
-            <img
-                src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85"
-                alt="Students learning together"
-            >
-
-            <div class="about-text">
-                <h2>More Than Just a School</h2>
-
-                <p>
-                    Our school provides a welcoming environment
-                    where students develop academically, socially
-                    and creatively.
-                </p>
-
-                <p>
-                    With dedicated teachers, modern facilities
-                    and a commitment to discipline, we prepare
-                    our students for a successful future.
-                </p>
-
-                <a href="#academics" class="primary-btn">
-                    Discover Our School →
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- School Features -->
-    <section class="features" id="academics">
-        <div class="section-heading">
-            <span>WHY CHOOSE US?</span>
-            <h2>A Better Learning Experience</h2>
-        </div>
-
-        <div class="feature-container">
-
-            <div class="feature-card">
-                <div class="feature-icon">🎓</div>
-                <h3>Quality Education</h3>
-                <p>
-                    We provide quality learning that helps
-                    students build a strong academic foundation.
-                </p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">👨‍🏫</div>
-                <h3>Dedicated Teachers</h3>
-                <p>
-                    Our teachers guide, support and inspire
-                    every student to reach their potential.
-                </p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🛡️</div>
-                <h3>Safe Environment</h3>
-                <p>
-                    We promote respect, discipline and a
-                    welcoming environment for all students.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="join-section">
-        <h2>Ready to Begin Your Journey?</h2>
-        <p>
-            Join our school community and take the next step
-            towards a brighter future.
-        </p>
-
-        <a href="{% url 'register_admin' %}" class="join-btn">
-            Create Your Account →
-        </a>
-    </section>
+    </main>
 
     <!-- Footer -->
-    <footer id="contact">
-        <div class="footer-logo">EduManage Academy</div>
-        <p>Building Bright Futures, Together.</p>
-        <p>&copy; 2026 EduManage Academy. All rights reserved.</p>
+    <footer class="footer">
+        <div class="container footer-container">
+
+            <div>
+                <a href="{% url 'index' %}" class="logo footer-logo">
+                    Edu<span>Manage</span>
+                </a>
+                <p>
+                    Making school management simpler,
+                    smarter and more organised.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="{% url 'features' %}">Features</a>
+                <a href="{% url 'pricing' %}">Pricing</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 EduManage. All rights reserved.
+            </p>
+
+        </div>
     </footer>
 
 </body>

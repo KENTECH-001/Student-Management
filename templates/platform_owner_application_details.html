@@ -1,0 +1,224 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Details | EduManage</title>
+    <link rel="stylesheet" href="{% static 'platform_owner_application_details.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>EduManage</h2>
+
+        <nav>
+            <a href="{% url 'platform_owner_dashboard' %}">Dashboard</a>
+            <a href="{% url 'manage_school_applications' %}" class="active">School Applications</a>
+            <a href="{% url 'platform_owner_manage_schools' %}">Registered Schools</a>
+            <a href="{% url 'platform_owner_manage_domains' %}">Domains</a>
+            <a href="{% url 'platform_owner_manage_payments' %}">Payments</a>
+            <a href="{% url 'platform_owner_manage_support' %}">Support Tickets</a>
+            <a href="{% url 'platform_owner_activity_logs' %}">Activity Logs</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <a href="{% url 'manage_school_applications' %}" class="back-link">
+                ← Back to Applications
+            </a>
+
+            <h1>School Application Details</h1>
+            <p>Review the information submitted by this school.</p>
+        </header>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <section class="application-card">
+
+            <div class="application-heading">
+                <div>
+                    <h2>{{ application.school_name }}</h2>
+                    <p>Submitted {{ application.date_submitted|date:"M d, Y - h:i A" }}</p>
+                </div>
+
+                <span class="status {{ application.status|lower }}">
+                    {{ application.get_status_display }}
+                </span>
+            </div>
+
+            <div class="details-section">
+                <h3>School Information</h3>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span>School Name</span>
+                        <strong>{{ application.school_name }}</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>School Address</span>
+                        <strong>{{ application.school_address }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <h3>Contact Information</h3>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span>Contact Person</span>
+                        <strong>{{ application.contact_name }}</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Email Address</span>
+                        <strong>{{ application.email }}</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>WhatsApp Number</span>
+                        <strong>{{ application.whatsapp_number }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <h3>Payment Information</h3>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span>Payment Method</span>
+                        <strong>{{ application.get_payment_method_display }}</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Quoted Setup Amount</span>
+                        <strong>₦{{ application.quoted_amount|floatformat:2 }}</strong>
+                    </div>
+                </div>
+
+                {% if application.receipt %}
+                    <div class="receipt-section">
+                        <h4>Uploaded Payment Receipt</h4>
+                        <p>The applicant submitted a payment receipt.</p>
+
+                        <span class="receipt-note">
+                            Receipt access should be provided through the secure, authenticated download process.
+                        </span>
+                    </div>
+                {% elif application.receipt_public_id %}
+                    <div class="receipt-section">
+                        <h4>Uploaded Payment Receipt</h4>
+                        <p>A privately stored receipt is available for authorised review.</p>
+                    </div>
+                {% else %}
+                    <div class="no-receipt">
+                        No payment receipt was uploaded.
+                    </div>
+                {% endif %}
+            </div>
+
+        </section>
+
+        <section class="payments-card">
+
+            <h2>Setup Payment History</h2>
+
+            {% if setup_payments %}
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Payment Type</th>
+                                <th>Method</th>
+                                <th>Amount</th>
+                                <th>Reference</th>
+                                <th>Payment Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for payment in setup_payments %}
+                                <tr>
+                                    <td>{{ payment.get_payment_type_display }}</td>
+                                    <td>{{ payment.get_payment_method_display }}</td>
+                                    <td>₦{{ payment.amount|floatformat:2 }}</td>
+                                    <td>{{ payment.reference|default:"—" }}</td>
+                                    <td>
+                                        {% if payment.payment_date %}
+                                            {{ payment.payment_date|date:"M d, Y" }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <span class="status {{ payment.status|lower }}">
+                                            {{ payment.get_status_display }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    No setup payment records found for this application.
+                </div>
+            {% endif %}
+
+        </section>
+
+        {% if application.status == 'pending' %}
+            <section class="decision-card">
+
+                <h2>Application Decision</h2>
+                <p>Review the application before making a decision.</p>
+
+                <div class="decision-actions">
+
+                    <form method="POST" action="{% url 'manage_school_applications' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="application_id" value="{{ application.id }}">
+                        <input type="hidden" name="action" value="approve">
+                        <button type="submit" class="approve-btn">
+                            Approve Application
+                        </button>
+                    </form>
+
+                    <form method="POST" action="{% url 'manage_school_applications' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="application_id" value="{{ application.id }}">
+                        <input type="hidden" name="action" value="reject">
+                        <button type="submit" class="reject-btn">
+                            Reject Application
+                        </button>
+                    </form>
+
+                </div>
+
+            </section>
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

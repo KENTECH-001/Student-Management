@@ -1,0 +1,250 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>How It Works | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'how_it_works.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <div class="container nav-content">
+
+        <a href="{% url 'index' %}" class="logo">
+            Edu<span>Manage</span>
+        </a>
+
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'features' %}">Features</a>
+            <a href="{% url 'pricing' %}">Pricing</a>
+            <a href="{% url 'school_application' %}">Get Started</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="process-hero">
+    <div class="container">
+
+        <span class="eyebrow">GETTING STARTED IS SIMPLE</span>
+
+        <h1>How EduManage Works</h1>
+
+        <p>
+            From your first application to your school's own
+            digital platform, we guide you through every step.
+        </p>
+
+        <a href="{% url 'school_application' %}" class="primary-btn">
+            Get Started
+        </a>
+
+    </div>
+</section>
+
+
+<!-- PROCESS INTRODUCTION -->
+
+<section class="process-intro">
+    <div class="container">
+
+        <span class="section-label">OUR PROCESS</span>
+
+        <h2>Five Simple Steps to Get Your School Online</h2>
+
+        <p>
+            We handle the technical setup while you provide
+            the information needed to prepare your school's platform.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- PROCESS STEPS -->
+
+<section class="process-section">
+    <div class="container">
+
+        <div class="process-step">
+
+            <div class="step-number">01</div>
+
+            <div class="step-content">
+                <h3>Submit Your School Application</h3>
+
+                <p>
+                    Provide your school's name, contact information
+                    and other required details through our application page.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="process-step">
+
+            <div class="step-number">02</div>
+
+            <div class="step-content">
+                <h3>Choose Your Payment Method</h3>
+
+                <p>
+                    Select an available payment option.
+                    You can contact us through WhatsApp or make
+                    a bank transfer and submit your payment receipt.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="process-step">
+
+            <div class="step-number">03</div>
+
+            <div class="step-content">
+                <h3>Payment Verification</h3>
+
+                <p>
+                    We review your application and independently
+                    verify the payment before approving the setup.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="process-step">
+
+            <div class="step-number">04</div>
+
+            <div class="step-content">
+                <h3>Website Customisation and Setup</h3>
+
+                <p>
+                    We customise your platform with your school's
+                    name, logo and branding, configure the domain
+                    and prepare the school website.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="process-step">
+
+            <div class="step-number">05</div>
+
+            <div class="step-content">
+                <h3>Receive Your School Website</h3>
+
+                <p>
+                    Your school receives its dedicated website.
+                    The school administrator can then manage
+                    teachers, students and academic activities.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- AFTER SETUP -->
+
+<section class="after-setup">
+    <div class="container">
+
+        <span class="section-label">AFTER SETUP</span>
+
+        <h2>Your School Takes Control</h2>
+
+        <p>
+            Once your website is ready, your school administrator
+            manages the school's daily academic operations.
+            Teachers and students access their respective portals
+            through your school's website.
+        </p>
+
+        <div class="access-grid">
+
+            <div class="access-card">
+                <h3>School Administrator</h3>
+                <p>
+                    Manages teachers, students, classes,
+                    subjects and school activities.
+                </p>
+            </div>
+
+            <div class="access-card">
+                <h3>Teachers</h3>
+                <p>
+                    Manage assigned classes, attendance,
+                    results and timetables.
+                </p>
+            </div>
+
+            <div class="access-card">
+                <h3>Students</h3>
+                <p>
+                    Access their academic results
+                    and available timetables.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+
+<section class="process-cta">
+    <div class="container">
+
+        <h2>Ready to Give Your School Its Own Platform?</h2>
+
+        <p>
+            Start your application today and let us handle
+            the technical setup.
+        </p>
+
+        <a href="{% url 'school_application' %}" class="primary-btn">
+            Apply for Your School
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+        <p>© 2026 EduManage. All rights reserved.</p>
+    </div>
+</footer>
+
+
+</body>
+</html>

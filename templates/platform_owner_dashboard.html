@@ -1,0 +1,259 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Dashboard | EduManage</title>
+    <link rel="stylesheet" href="{% static 'platform_owner_dashboard.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            Edu<span>Manage</span>
+            <small>Platform Owner</small>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="{% url 'platform_owner_dashboard' %}" class="active">
+                Dashboard
+            </a>
+
+            <a href="{% url 'manage_school_applications' %}">
+                School Applications
+            </a>
+
+            <a href="{% url 'platform_owner_manage_schools' %}">
+                Registered Schools
+            </a>
+
+            <p class="nav-heading">MANAGEMENT</p>
+
+            <a href="{% url 'platform_owner_manage_domains' %}">
+                Domains
+            </a>
+
+            <a href="{% url 'platform_owner_manage_subscriptions' %}">
+                Subscriptions
+            </a>
+
+            <a href="{% url 'platform_owner_manage_payments' %}">
+                Payments
+            </a>
+
+            <a href="{% url 'platform_owner_manage_support' %}">
+                Support Tickets
+            </a>
+
+            <a href="{% url 'platform_owner_activity_logs' %}">
+                Activity Logs
+            </a>
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="{% url 'logout' %}">
+                Logout
+            </a>
+        </nav>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Welcome back, {{ request.user.first_name|default:request.user.username }}.</p>
+            </div>
+
+            <div class="owner-profile">
+                <div class="profile-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Platform Owner</small>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="welcome-section">
+            <h1>Welcome to EduManage</h1>
+            <p>
+                Manage your schools, applications, payments and platform activities
+                from one place.
+            </p>
+        </section>
+
+
+        <!-- Summary Cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Schools</span>
+                <h2>{{ total_schools }}</h2>
+                <p>Registered on EduManage</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Active Schools</span>
+                <h2>{{ active_schools }}</h2>
+                <p>Currently active</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Inactive Schools</span>
+                <h2>{{ inactive_schools }}</h2>
+                <p>Currently suspended</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending Applications</span>
+                <h2>{{ pending_applications }}</h2>
+                <p>Awaiting your review</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending Payments</span>
+                <h2>{{ pending_payments }}</h2>
+                <p>Awaiting verification</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Active Subscriptions</span>
+                <h2>{{ active_subscriptions }}</h2>
+                <p>Currently running</p>
+            </div>
+
+        </section>
+
+
+        <!-- Recent Applications -->
+        <section class="recent-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent School Applications</h2>
+                    <p>Latest applications submitted through your website.</p>
+                </div>
+
+                <a href="{% url 'manage_school_applications' %}">
+                    View All
+                </a>
+            </div>
+
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>School Name</th>
+                            <th>Contact Person</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for application in recent_applications %}
+                        <tr>
+                            <td>{{ application.school_name }}</td>
+                            <td>{{ application.contact_name }}</td>
+                            <td>{{ application.date_submitted|date:"d M Y" }}</td>
+                            <td>
+                                <span class="status {{ application.status }}">
+                                    {{ application.status|title }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{% url 'platform_owner_application_details' application.id %}">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                No school applications yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+        <!-- Recent Platform Activities -->
+<section class="recent-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Recent Platform Activities</h2>
+            <p>Latest actions performed across your registered schools.</p>
+        </div>
+
+        <a href="{% url 'platform_owner_activity_logs' %}">
+            View All
+        </a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>School</th>
+                    <th>Action</th>
+                    <th>Description</th>
+                    <th>Performed By</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for activity in recent_activities %}
+                <tr>
+                    <td>{{ activity.school.school_name }}</td>
+                    <td>{{ activity.action }}</td>
+                    <td>{{ activity.description|default:"No description" }}</td>
+                    <td>
+                        {% if activity.user %}
+                            {{ activity.user.username }}
+                        {% else %}
+                            System / Unknown
+                        {% endif %}
+                    </td>
+                    <td>{{ activity.date_created|date:"d M Y, h:i A" }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        No platform activities recorded yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

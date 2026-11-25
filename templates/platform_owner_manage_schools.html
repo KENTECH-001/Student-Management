@@ -1,0 +1,220 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Schools | EduManage</title>
+    <link rel="stylesheet" href="{% static 'platform_owner_manage_schools.css' %}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="{% url 'platform_owner_dashboard' %}" class="brand">
+            Edu<span>Manage</span>
+            <small>PLATFORM MANAGEMENT</small>
+        </a>
+
+        <div class="header-right">
+            <span class="owner-label">Platform Owner</span>
+            <a href="{% url 'platform_owner_dashboard' %}" class="back-link">
+                Back to Overview
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="page-container">
+
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">SCHOOL MANAGEMENT</span>
+            <h1>Registered Schools</h1>
+            <p>
+                View and manage all schools registered on the EduManage platform.
+            </p>
+        </div>
+
+        <div class="school-total">
+            <span>Total registered schools</span>
+            <strong>{{ schools|length }}</strong>
+        </div>
+    </section>
+
+    <section class="directory-section">
+
+        <div class="directory-header">
+            <div>
+                <h2>School Directory</h2>
+                <p>All schools registered on your platform.</p>
+            </div>
+        </div>
+
+        <div class="directory-toolbar">
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="schoolSearch"
+                    placeholder="Search by school name..."
+                >
+            </div>
+
+            <div class="filter-buttons">
+                <button type="button" class="filter-btn active" data-filter="all">
+                    All Schools
+                </button>
+
+                <button type="button" class="filter-btn" data-filter="active">
+                    Active
+                </button>
+
+                <button type="button" class="filter-btn" data-filter="inactive">
+                    Inactive
+                </button>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>School</th>
+                        <th>Date Registered</th>
+                        <th>Account Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="schoolsTable">
+
+                    {% for school in schools %}
+
+                    <tr class="school-row"
+                        data-name="{{ school.school_name|lower }}"
+                        data-status="{% if school.is_active %}active{% else %}inactive{% endif %}">
+
+                        <td>
+                            <div class="school-identity">
+
+                                <div class="school-logo">
+                                    {% if school.school_logo %}
+                                        <img src="{{ school.school_logo.url }}"
+                                             alt="{{ school.school_name }}">
+                                    {% else %}
+                                        <span>
+                                            {{ school.school_name|first|upper }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <strong>{{ school.school_name }}</strong>
+                                    <small>Registered school</small>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            {{ school.date_registered|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {% if school.is_active %}
+                                <span class="status active">Active</span>
+                            {% else %}
+                                <span class="status inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="3" class="empty-state">
+                            <div class="empty-icon">🏫</div>
+                            <h3>No registered schools yet</h3>
+                            <p>Registered schools will appear here.</p>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                    <tr id="noResults" style="display: none;">
+                        <td colspan="3" class="empty-state">
+                            No schools match your search.
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="directory-footer">
+            <span id="schoolCount">
+                Showing {{ schools|length }} schools
+            </span>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© {% now "Y" %} EduManage. All rights reserved.</p>
+</footer>
+
+<script>
+    const searchInput = document.getElementById('schoolSearch');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const schoolRows = document.querySelectorAll('.school-row');
+    const noResults = document.getElementById('noResults');
+    const schoolCount = document.getElementById('schoolCount');
+
+    let currentFilter = 'all';
+
+    function filterSchools() {
+        const searchValue = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        schoolRows.forEach(row => {
+            const schoolName = row.dataset.name;
+            const schoolStatus = row.dataset.status;
+
+            const matchesSearch = schoolName.includes(searchValue);
+            const matchesFilter =
+                currentFilter === 'all' || schoolStatus === currentFilter;
+
+            const visible = matchesSearch && matchesFilter;
+
+            row.style.display = visible ? '' : 'none';
+
+            if (visible) {
+                visibleCount++;
+            }
+        });
+
+        noResults.style.display = visibleCount === 0 ? '' : 'none';
+        schoolCount.textContent = `Showing ${visibleCount} schools`;
+    }
+
+    searchInput.addEventListener('input', filterSchools);
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(item => item.classList.remove('active'));
+
+            button.classList.add('active');
+            currentFilter = button.dataset.filter;
+
+            filterSchools();
+        });
+    });
+</script>
+
+</body>
+</html>

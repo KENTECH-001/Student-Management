@@ -1,0 +1,215 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for EduManage</title>
+    <link rel="stylesheet" href="{% static 'school_application.css' %}">
+</head>
+<body>
+
+<header class="application-header">
+    <div class="header-container">
+        <a href="{% url 'index' %}" class="logo">Edu<span>Manage</span></a>
+        <a href="{% url 'index' %}" class="back-link">← Back to Home</a>
+    </div>
+</header>
+
+<main class="application-section">
+
+    <div class="application-intro">
+        <span class="section-label">GET STARTED WITH EDUMANAGE</span>
+        <h1>Bring Your School <span>Online.</span></h1>
+        <p>
+            Complete the application form below. We'll review your
+            information and guide you through setting up your school's
+            management platform.
+        </p>
+    </div>
+
+    <div class="application-card">
+
+        <div class="form-heading">
+            <h2>School Application</h2>
+            <p>Enter your school's information accurately.</p>
+        </div>
+
+        <form method="POST"
+              action="{% url 'school_application' %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="school_name">School Name</label>
+                <input
+                    type="text"
+                    id="school_name"
+                    name="school_name"
+                    placeholder="Enter your school's name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="contact_name">Contact Person</label>
+                <input
+                    type="text"
+                    id="contact_name"
+                    name="contact_name"
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp_number">WhatsApp Number</label>
+                    <input
+                        type="tel"
+                        id="whatsapp_number"
+                        name="whatsapp_number"
+                        placeholder="+234..."
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="school_address">School Address</label>
+                <textarea
+                    id="school_address"
+                    name="school_address"
+                    rows="3"
+                    placeholder="Enter your school's address"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="payment_method">Choose Payment Method</label>
+                <select
+                    id="payment_method"
+                    name="payment_method"
+                    required
+                >
+                    <option value="">Select a payment method</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="bank_transfer">Bank Transfer</option>
+                </select>
+            </div>
+
+            <div class="payment-information">
+
+                <div class="payment-option whatsapp-info">
+                    <h3>WhatsApp Payment</h3>
+                    <p>
+                        After submitting your application, we'll contact
+                        you through WhatsApp with the payment instructions.
+                    </p>
+                </div>
+
+                <div class="payment-option bank-info">
+                    <h3>Bank Transfer</h3>
+                    <p>
+                        Transfer the application fee to the bank account
+                        provided by EduManage.
+                    </p>
+
+                    <div class="bank-details">
+                        <p><strong>Bank Name:</strong> [Your Bank Name]</p>
+                        <p><strong>Account Name:</strong> [Your Account Name]</p>
+                        <p><strong>Account Number:</strong> [Your Account Number]</p>
+                    </div>
+
+                    <div class="form-group receipt-group">
+                        <label for="receipt">Upload Payment Receipt</label>
+                        <input
+                            type="file"
+                            id="receipt"
+                            name="receipt"
+                            accept="image/*"
+                        >
+                        <small>Upload a clear image of your transfer receipt.</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="application-notice">
+                <strong>Application fee: ₦100,000</strong>
+                <p>
+                    Domain renewal and hosting are separate yearly charges.
+                </p>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Application
+            </button>
+
+            <p class="form-footer">
+                Your submitted information will be handled securely.
+            </p>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer class="application-footer">
+    <p>© 2026 EduManage. All rights reserved.</p>
+</footer>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const paymentMethod = document.getElementById('payment_method');
+    const whatsappInfo = document.querySelector('.whatsapp-info');
+    const bankInfo = document.querySelector('.bank-info');
+    const receiptInput = document.getElementById('receipt');
+
+    function updatePaymentSection() {
+        const selectedMethod = paymentMethod.value;
+
+        whatsappInfo.style.display = 'none';
+        bankInfo.style.display = 'none';
+        receiptInput.required = false;
+
+        if (selectedMethod === 'whatsapp') {
+            whatsappInfo.style.display = 'block';
+        } 
+        else if (selectedMethod === 'bank_transfer') {
+            bankInfo.style.display = 'block';
+            receiptInput.required = true;
+        }
+    }
+
+    paymentMethod.addEventListener('change', updatePaymentSection);
+
+    updatePaymentSection();
+
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Domains Management | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'platform_owner_manage_domains.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="{% url 'platform_owner_dashboard' %}" class="brand">
+            Edu<span>Manage</span>
+            <small>PLATFORM MANAGEMENT</small>
+        </a>
+
+        <div class="header-right">
+            <span class="owner-label">Platform Owner</span>
+
+            <a href="{% url 'platform_owner_dashboard' %}" class="back-link">
+                Back to Overview
+            </a>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="page-container">
+
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">DOMAIN MANAGEMENT</span>
+
+            <h1>Domains Management</h1>
+
+            <p>
+                Manage and monitor custom domains assigned to registered schools.
+            </p>
+        </div>
+    </section>
+
+
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- Summary Cards -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">🌐</div>
+            <h3>Total Domains</h3>
+            <p>{{ domains|length }}</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✓</div>
+            <h3>Verified Domains</h3>
+            <p>{{ verified_domains_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">!</div>
+            <h3>Unverified Domains</h3>
+            <p>{{ unverified_domains_count }}</p>
+        </div>
+
+    </section>
+
+
+    <!-- Add New Domain -->
+    <section class="add-domain-section">
+
+        <div class="section-heading">
+            <h2>Add New Domain</h2>
+
+            <p>
+                Assign a custom domain to a registered school.
+            </p>
+        </div>
+
+        <form method="POST" class="add-domain-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="school">Select School</label>
+
+                <select name="school" id="school" required>
+                    <option value="">Choose a school</option>
+
+                    {% for school in schools %}
+                        <option value="{{ school.id }}">
+                            {{ school.school_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="domain">Domain Name</label>
+
+                <input
+                    type="text"
+                    name="domain"
+                    id="domain"
+                    placeholder="e.g. greenfieldacademy.com"
+                    required
+                >
+            </div>
+
+
+            <button type="submit" class="add-domain-btn">
+                Add Domain
+            </button>
+
+        </form>
+
+        <p class="form-note">
+            Newly added domains will remain unverified until you complete
+            the necessary DNS checks and verify them.
+        </p>
+
+    </section>
+
+
+    <!-- Registered Domains -->
+    <section class="domains-section">
+
+        <div class="section-heading">
+            <h2>All Registered Domains</h2>
+
+            <p>
+                View domain information and verification status.
+            </p>
+        </div>
+
+
+        <div class="table-wrapper">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>School</th>
+                        <th>Domain</th>
+                        <th>Domain Type</th>
+                        <th>Verification</th>
+                        <th>Primary Domain</th>
+                        <th>Date Added</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for domain in domains %}
+                        <tr>
+
+                            <td>
+                                <strong>{{ domain.school.school_name }}</strong>
+                            </td>
+
+                            <td>
+                                <span class="domain-name">{{ domain.domain }}</span>
+                            </td>
+
+                            <td>
+                                {% if domain.is_primary %}
+                                    <span class="type-label primary">Primary</span>
+                                {% else %}
+                                    <span class="type-label">Additional</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if domain.is_verified %}
+                                    <span class="status verified">Verified</span>
+                                {% else %}
+                                    <span class="status unverified">Unverified</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if domain.is_primary %}
+                                    Yes
+                                {% else %}
+                                    No
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ domain.date_added|date:"d M Y" }}
+                            </td>
+
+                            <td class="action-cell">
+
+                                {% if not domain.is_verified %}
+
+                                    <form method="POST" action="{% url 'platform_owner_manage_domain_action' domain.id %}">
+                                        {% csrf_token %}
+
+                                        <input type="hidden" name="action" value="verify">
+
+                                        <button type="submit" class="verify-btn">
+                                            Verify
+                                        </button>
+                                    </form>
+
+                                {% else %}
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'platform_owner_manage_domain_action' domain.id %}"
+                                        onsubmit="return confirm('Are you sure you want to mark this domain as unverified? This will also remove it as the primary domain if applicable.');"
+                                    >
+                                        {% csrf_token %}
+
+                                        <input type="hidden" name="action" value="unverify">
+
+                                        <button type="submit" class="failed-btn">
+                                            Unverify
+                                        </button>
+                                    </form>
+
+                                {% endif %}
+
+
+                                {% if domain.is_verified and not domain.is_primary %}
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'platform_owner_manage_domain_action' domain.id %}"
+                                        onsubmit="return confirm('Set this domain as the primary domain for this school?');"
+                                    >
+                                        {% csrf_token %}
+
+                                        <input type="hidden" name="action" value="set_primary">
+
+                                        <button type="submit" class="primary-btn">
+                                            Set as Primary
+                                        </button>
+                                    </form>
+
+                                {% elif domain.is_primary %}
+
+                                    <span class="no-action">Primary Domain</span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                No domains have been registered yet.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+    <p>© {% now "Y" %} EduManage. Platform Management.</p>
+</footer>
+
+</body>
+</html>

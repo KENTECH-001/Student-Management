@@ -1,0 +1,288 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | EduManage</title>
+    <link rel="stylesheet" href="{% static 'about.css' %}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="about-navbar">
+        <div class="about-container nav-container">
+            <a href="{% url 'index' %}" class="logo">
+                Edu<span>Manage</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'index' %}">Home</a>
+                <a href="{% url 'index' %}#features">Features</a>
+                <a href="{% url 'index' %}#pricing">Pricing</a>
+                <a href="{% url 'about' %}" class="active">About</a>
+                <a href="{% url 'index' %}#contact">Contact</a>
+            </nav>
+
+            <a href="{% url 'school_application' %}" class="nav-cta">
+                Get Started
+            </a>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Hero -->
+        <section class="about-hero">
+            <div class="about-container">
+                <span class="section-label">ABOUT EDUMANAGE</span>
+
+                <h1>
+                    Making School Management
+                    <span>Simpler and Smarter.</span>
+                </h1>
+
+                <p>
+                    EduManage provides schools with a dedicated digital
+                    platform designed to simplify administration,
+                    organise academic activities and improve access
+                    to important school information.
+                </p>
+
+                <a href="{% url 'school_application' %}" class="primary-btn">
+                    Get Started
+                </a>
+            </div>
+        </section>
+
+
+        <!-- Who We Are -->
+        <section class="about-section">
+            <div class="about-container about-grid">
+
+                <div class="about-content">
+                    <span class="section-label">WHO WE ARE</span>
+
+                    <h2>
+                        Technology That Supports Better School Administration
+                    </h2>
+
+                    <p>
+                        EduManage is a school management platform built
+                        to help educational institutions organise their
+                        daily administrative and academic activities.
+                    </p>
+
+                    <p>
+                        We provide schools with customised websites and
+                        management systems that reflect their identity
+                        while giving authorised school administrators,
+                        teachers and students access to the tools they need.
+                    </p>
+
+                    <p>
+                        Our goal is to make digital school management
+                        more accessible, organised and convenient.
+                    </p>
+                </div>
+
+                <div class="about-visual">
+                    <div class="visual-card">
+                        <div class="visual-icon">🏫</div>
+                        <h3>One Platform</h3>
+                        <p>
+                            Important school activities organised
+                            in one digital environment.
+                        </p>
+                    </div>
+
+                    <div class="visual-card">
+                        <div class="visual-icon">💻</div>
+                        <h3>Dedicated Website</h3>
+                        <p>
+                            A school website configured with its own
+                            name and domain.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- What We Provide -->
+        <section class="services-section">
+            <div class="about-container">
+
+                <div class="section-heading">
+                    <span class="section-label">WHAT WE PROVIDE</span>
+                    <h2>Everything Starts With the Right Tools</h2>
+                    <p>
+                        We help schools establish and maintain
+                        their own digital management platforms.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <div class="service-card">
+                        <div class="service-icon">🌐</div>
+                        <h3>Dedicated School Website</h3>
+                        <p>
+                            Each school receives its own configured
+                            website and domain.
+                        </p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">⚙️</div>
+                        <h3>Platform Customisation</h3>
+                        <p>
+                            School name, logo and other branding
+                            are configured for the institution.
+                        </p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">📚</div>
+                        <h3>School Management Tools</h3>
+                        <p>
+                            Tools for managing students, teachers,
+                            classes, attendance and academic results.
+                        </p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🛠️</div>
+                        <h3>Technical Support</h3>
+                        <p>
+                            Ongoing technical assistance, maintenance
+                            and platform improvements.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- How We Work -->
+        <section class="about-process">
+            <div class="about-container">
+
+                <div class="section-heading">
+                    <span class="section-label">HOW WE WORK</span>
+                    <h2>From Application to Your Own School Platform</h2>
+                    <p>
+                        A straightforward process for getting your
+                        institution online.
+                    </p>
+                </div>
+
+                <div class="process-grid">
+
+                    <div class="process-card">
+                        <span>01</span>
+                        <h3>Application</h3>
+                        <p>
+                            Your school submits its information
+                            and chooses a payment method.
+                        </p>
+                    </div>
+
+                    <div class="process-card">
+                        <span>02</span>
+                        <h3>Payment Verification</h3>
+                        <p>
+                            We review the application and independently
+                            verify the payment.
+                        </p>
+                    </div>
+
+                    <div class="process-card">
+                        <span>03</span>
+                        <h3>Platform Setup</h3>
+                        <p>
+                            We configure your school's branding,
+                            domain and management platform.
+                        </p>
+                    </div>
+
+                    <div class="process-card">
+                        <span>04</span>
+                        <h3>Platform Access</h3>
+                        <p>
+                            Your school receives access to its
+                            dedicated management platform.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Support -->
+        <section class="support-section">
+            <div class="about-container support-container">
+
+                <div>
+                    <span class="section-label">OUR COMMITMENT</span>
+
+                    <h2>
+                        We Handle the Technology.
+                        Your School Handles Its Operations.
+                    </h2>
+
+                    <p>
+                        Our responsibility is to provide and maintain
+                        the technical platform. Your school's
+                        administrators manage its students, teachers
+                        and daily academic activities.
+                    </p>
+                </div>
+
+                <a href="{% url 'school_application' %}" class="primary-btn">
+                    Get Your School Online
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="about-footer">
+        <div class="about-container footer-container">
+
+            <div>
+                <a href="{% url 'index' %}" class="logo footer-logo">
+                    Edu<span>Manage</span>
+                </a>
+
+                <p>
+                    Making school management simpler,
+                    smarter and more organised.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="{% url 'index' %}">Home</a>
+                <a href="{% url 'index' %}#features">Features</a>
+                <a href="{% url 'index' %}#pricing">Pricing</a>
+                <a href="{% url 'school_application' %}">Apply Now</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 EduManage. All rights reserved.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>

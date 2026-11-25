@@ -1,0 +1,146 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Messages | EduManage</title>
+    <link rel="stylesheet" href="{% static 'platform_owner_manage_contact_messages.css' %}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h2>EduManage</h2>
+        <p class="sidebar-label">PLATFORM OWNER</p>
+
+        <nav>
+            <a href="{% url 'platform_owner_dashboard' %}">Dashboard</a>
+            <a href="{% url 'manage_school_applications' %}">School Applications</a>
+            <a href="{% url 'platform_owner_manage_schools' %}">Registered Schools</a>
+            <a href="{% url 'platform_owner_manage_domains' %}">Domains</a>
+            <a href="{% url 'platform_owner_manage_payments' %}">Payments</a>
+            <a href="{% url 'platform_owner_manage_support' %}">Support Tickets</a>
+            <a href="{% url 'platform_owner_activity_logs' %}">Activity Logs</a>
+            <a href="{% url 'platform_owner_manage_contact_messages' %}" class="active">Contact Messages</a>
+        </nav>
+
+        <a href="{% url 'logout' %}" class="logout-link">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Contact Messages</h1>
+                <p>Messages submitted through your public Contact Us page.</p>
+            </div>
+        </header>
+
+        <!-- Message Statistics -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Unread Messages</h3>
+                <p>{{ unread_messages_count }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Read Messages</h3>
+                <p>{{ read_messages_count }}</p>
+            </div>
+
+        </section>
+
+        <!-- All Contact Messages -->
+        <section class="messages-section">
+
+            <h2>All Messages</h2>
+
+            {% if contact_messages %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Date Received</th>
+                                <th>Status</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for message in contact_messages %}
+
+                                <tr>
+
+                                    <td>{{ message.name }}</td>
+
+                                    <td>{{ message.email }}</td>
+
+                                    <td>{{ message.subject }}</td>
+
+                                    <td>{{ message.date_sent|date:"M d, Y" }}</td>
+
+                                    <td>
+                                        {% if message.is_read %}
+
+                                            <span class="status read">
+                                                Read
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status unread">
+                                                Unread
+                                            </span>
+
+                                            <form method="POST"
+                                                  action="{% url 'platform_owner_mark_message_read' message.id %}">
+                                                {% csrf_token %}
+
+                                                <button type="submit" class="mark-read-btn">
+                                                    Mark as Read
+                                                </button>
+                                            </form>
+
+                                        {% endif %}
+                                    </td>
+
+                                    <td>{{ message.message }}</td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>No messages yet</h3>
+                    <p>Messages submitted through your Contact Us page will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

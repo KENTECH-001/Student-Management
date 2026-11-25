@@ -1,0 +1,244 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'features.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+
+        <a href="{% url 'index' %}" class="logo">
+            Edu<span>Manage</span>
+        </a>
+
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'features' %}" class="active">Features</a>
+            <a href="{% url 'school_application' %}">Get Started</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="features-hero">
+    <div class="container">
+
+        <span class="eyebrow">WHAT EDU MANAGE OFFERS</span>
+
+        <h1>Everything Your School Needs, in One Platform.</h1>
+
+        <p>
+            Simplify school administration, organise academic activities
+            and give your school a better way to manage its daily operations.
+        </p>
+
+        <a href="{% url 'school_application' %}" class="primary-btn">
+            Get Started
+        </a>
+
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="features-intro">
+    <div class="container">
+
+        <span class="section-label">OUR FEATURES</span>
+
+        <h2>Manage Your School With Confidence</h2>
+
+        <p>
+            EduManage provides the tools schools need to organise students,
+            teachers, academic records and everyday school activities
+            from one central platform.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- CORE FEATURES -->
+
+<section class="features-section">
+    <div class="container">
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🎓</div>
+                <h3>Student Management</h3>
+                <p>
+                    Register students, maintain student profiles,
+                    organise class assignments and manage student records.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Teacher Management</h3>
+                <p>
+                    Create teacher accounts, assign classes and manage
+                    teacher information within your school.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Attendance Management</h3>
+                <p>
+                    Record daily attendance and keep track of students
+                    marked present or absent.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Results Management</h3>
+                <p>
+                    Enter examination scores, calculate totals and grades,
+                    and make academic results accessible.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Timetable Management</h3>
+                <p>
+                    Upload class timetables and make them available
+                    to teachers and students.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏫</div>
+                <h3>Academic Administration</h3>
+                <p>
+                    Organise classes, subjects, academic sessions,
+                    terms and important school settings.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ROLE ACCESS -->
+
+<section class="roles-section">
+    <div class="container">
+
+        <div class="roles-heading">
+            <span class="section-label">DESIGNED FOR EVERY ROLE</span>
+
+            <h2>One Platform, Different Access Levels</h2>
+
+            <p>
+                Every user gets access to the tools and information
+                relevant to their responsibilities.
+            </p>
+        </div>
+
+        <div class="roles-grid">
+
+            <div class="role-card">
+                <h3>School Admin</h3>
+                <p>
+                    Manage school operations, teachers, students,
+                    classes, subjects and academic settings.
+                </p>
+            </div>
+
+            <div class="role-card">
+                <h3>Teachers</h3>
+                <p>
+                    Manage assigned classes, record attendance,
+                    enter results and access class timetables.
+                </p>
+            </div>
+
+            <div class="role-card">
+                <h3>Students</h3>
+                <p>
+                    Access personal academic results and view
+                    available class timetables.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SCHOOL WEBSITE -->
+
+<section class="website-section">
+    <div class="container">
+
+        <span class="section-label">YOUR SCHOOL, YOUR IDENTITY</span>
+
+        <h2>Your School Gets Its Own Website</h2>
+
+        <p>
+            Every school gets its own domain and branded website,
+            customised with its school name, logo and identity.
+            Your school operates independently through its own website.
+        </p>
+
+        <a href="{% url 'school_application' %}" class="primary-btn">
+            Get Your School Website
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="features-cta">
+    <div class="container">
+
+        <h2>Ready to Improve How Your School Operates?</h2>
+
+        <p>
+            Get started with EduManage and give your school
+            a dedicated digital platform.
+        </p>
+
+        <a href="{% url 'school_application' %}" class="primary-btn">
+            Get Started Today
+        </a>
+
+    </div>
+</section>
+
+
+<footer>
+    <div class="container">
+        <p>© 2026 EduManage. All rights reserved.</p>
+    </div>
+</footer>
+
+
+</body>
+</html>

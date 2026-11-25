@@ -1,0 +1,125 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | EduManage</title>
+    <link rel="stylesheet" href="{% static 'contact.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="{% url 'index' %}" class="logo">Edu<span>Manage</span></a>
+
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'school_application' %}">Get Started</a>
+            <a href="{% url 'contact' %}" class="active">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="contact-hero">
+    <div class="container">
+        <span class="eyebrow">WE'RE HERE TO HELP</span>
+        <h1>Let's talk about your school's future.</h1>
+        <p>
+            Have questions about EduManage or want to discuss setting up
+            your school's platform? We'd be happy to hear from you.
+        </p>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container contact-grid">
+
+        <div class="contact-info">
+            <h2>Get in touch</h2>
+            <p>
+                Reach out to us through any of the channels below.
+                We'll do our best to respond as soon as possible.
+            </p>
+
+            <div class="contact-item">
+                <div class="contact-icon">✉</div>
+                <div>
+                    <h3>Email</h3>
+                    <p>your-email@example.com</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">☎</div>
+                <div>
+                    <h3>Phone / WhatsApp</h3>
+                    <p>+234 XXX XXX XXXX</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">⌖</div>
+                <div>
+                    <h3>Location</h3>
+                    <p>Nigeria</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            {% if messages %}
+            {% for message in messages %}
+            <p class="form-message">{{ message }}</p>
+            {% endfor %}
+            {% endif %}
+            <h2>Send us a message</h2>
+            <p>Fill in the details below and we'll get back to you.</p>
+
+            <form method="POST" action="{% url 'contact' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject"
+                           placeholder="What is this about?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5"
+                              placeholder="Write your message here..."
+                              required></textarea>
+                </div>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2026 EduManage. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

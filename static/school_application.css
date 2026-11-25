@@ -1,0 +1,398 @@
+
+/* ==============================
+   GENERAL
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #102b50;
+    --secondary: #13a89e;
+    --dark: #172b43;
+    --text: #627187;
+    --light: #f5f8fc;
+    --white: #ffffff;
+    --border: #e4eaf1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   HEADER
+================================= */
+
+.application-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-container {
+    width: 90%;
+    max-width: 1150px;
+    min-height: 80px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.back-link {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: var(--secondary);
+}
+
+
+/* ==============================
+   APPLICATION INTRO
+================================= */
+
+.application-section {
+    padding: 65px 20px 90px;
+}
+
+.application-intro {
+    max-width: 650px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.section-label {
+    display: inline-block;
+    background: #e0f5f2;
+    color: var(--secondary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    padding: 8px 15px;
+    border-radius: 30px;
+    margin-bottom: 18px;
+}
+
+.application-intro h1 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--primary);
+    font-size: clamp(32px, 5vw, 45px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 15px;
+}
+
+.application-intro h1 span {
+    color: var(--secondary);
+}
+
+.application-intro p {
+    color: var(--text);
+    font-size: 15px;
+}
+
+
+/* ==============================
+   APPLICATION CARD
+================================= */
+
+.application-card {
+    max-width: 760px;
+    margin: auto;
+    padding: 42px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(16, 43, 80, 0.06);
+}
+
+.form-heading {
+    margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-heading h2 {
+    color: var(--primary);
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.form-heading p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+
+/* ==============================
+   FORM ELEMENTS
+================================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fbfcfe;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input,
+.form-group select {
+    height: 50px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--secondary);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(19, 168, 158, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a4afbd;
+}
+
+
+/* ==============================
+   PAYMENT INFORMATION
+================================= */
+
+.payment-information {
+    margin-top: 10px;
+}
+
+.payment-option {
+    padding: 22px;
+    background: #f5f9fc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+.payment-option h3 {
+    color: var(--primary);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.payment-option p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.bank-details {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 15px;
+    margin: 17px 0;
+}
+
+.bank-details p {
+    margin-bottom: 7px;
+    color: var(--dark);
+    font-size: 13px;
+}
+
+.bank-details p:last-child {
+    margin-bottom: 0;
+}
+
+.bank-details strong {
+    color: var(--primary);
+}
+
+.receipt-group {
+    margin-bottom: 0;
+}
+
+.receipt-group input {
+    height: auto;
+    background: var(--white);
+    padding: 12px;
+}
+
+.receipt-group small {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+
+/* ==============================
+   APPLICATION NOTICE
+================================= */
+
+.application-notice {
+    background: #eaf8f6;
+    border-left: 4px solid var(--secondary);
+    padding: 18px 20px;
+    border-radius: 6px;
+    margin: 25px 0;
+}
+
+.application-notice strong {
+    color: var(--primary);
+    font-size: 15px;
+}
+
+.application-notice p {
+    color: var(--text);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+/* ==============================
+   SUBMIT BUTTON
+================================= */
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 7px;
+    background: var(--secondary);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #0d9189;
+    transform: translateY(-2px);
+}
+
+.form-footer {
+    color: var(--text);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 18px;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+.application-footer {
+    padding: 25px 15px;
+    background: var(--primary);
+    text-align: center;
+}
+
+.application-footer p {
+    color: #c3d0df;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    .application-section {
+        padding: 45px 15px 65px;
+    }
+
+    .header-container {
+        min-height: 70px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .back-link {
+        font-size: 12px;
+    }
+
+    .application-card {
+        padding: 25px 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-heading h2 {
+        font-size: 21px;
+    }
+
+    .application-intro p {
+        font-size: 13px;
+    }
+
+    .payment-option {
+        padding: 17px;
+    }
+}
