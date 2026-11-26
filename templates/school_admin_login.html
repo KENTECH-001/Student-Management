@@ -1,0 +1,209 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Admin Login</title>
+
+    <link rel="stylesheet" href="{% static 'school_admin_login.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <div class="login-container">
+
+            <!-- Left Side -->
+            <section class="login-info">
+
+                <div class="brand">
+                    <div class="brand-icon">S</div>
+
+                    <div>
+                        <h2>{{ school.school_name|default:"School Portal" }}</h2>
+                        <span>SCHOOL MANAGEMENT SYSTEM</span>
+                    </div>
+                </div>
+
+
+                <div class="info-content">
+
+                    <span class="info-label">SCHOOL ADMINISTRATION</span>
+
+                    <h1>Manage your school with confidence.</h1>
+
+                    <p>
+                        Access your school management dashboard to
+                        manage students, teachers, academic activities
+                        and important school information.
+                    </p>
+
+                </div>
+
+
+                <div class="info-footer">
+                    <span class="footer-dot"></span>
+                    Secure School Administration Portal
+                </div>
+
+            </section>
+
+
+            <!-- Right Side -->
+            <section class="login-form-section">
+
+                <div class="login-form-wrapper">
+
+                    <div class="mobile-brand">
+                        <div class="brand-icon">S</div>
+                        <h2>{{ school.school_name|default:"School Portal" }}</h2>
+                    </div>
+
+
+                    <div class="form-heading">
+
+                        <span class="form-label">WELCOME BACK</span>
+
+                        <h2>School Admin Login</h2>
+
+                        <p>
+                            Enter your account details to access
+                            your school dashboard.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Messages -->
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+
+
+                    <form method="POST" action="{% url 'school_admin_login' %}">
+
+                        {% csrf_token %}
+
+                        <div class="form-group">
+
+                            <label for="username">Username or Email</label>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Enter your username or email"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <div class="password-heading">
+                                <label for="password">Password</label>
+
+                                <a href="#" class="forgot-link">
+                                    Forgot password?
+                                </a>
+                            </div>
+
+
+                            <div class="password-input">
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    id="togglePassword"
+                                    class="toggle-password"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="remember-row">
+
+                            <label class="remember-label">
+                                <input type="checkbox" name="remember">
+                                <span>Remember me</span>
+                            </label>
+
+                        </div>
+
+
+                        <button type="submit" class="login-button">
+                            Login to Dashboard
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+
+                    <div class="back-link">
+                        <a href="{% url 'role' %}">
+                            ← Back to role selection
+                        </a>
+                    </div>
+
+
+                    <div class="security-note">
+                        <span class="lock-icon">✓</span>
+                        Your account information is protected.
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer class="page-footer">
+            <p>© 2026 {{ school.school_name|default:"School Portal" }}. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function () {
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                togglePassword.textContent = 'Hide';
+            } else {
+                passwordInput.type = 'password';
+                togglePassword.textContent = 'Show';
+            }
+
+        });
+    </script>
+
+</body>
+</html>

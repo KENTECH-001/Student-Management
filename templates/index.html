@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EduManage | Smart School Management</title>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'edumanage.css' %}">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
             </nav>
 
             <div class="nav-actions">
-                <a href="{% url 'login_school_admin' %}" class="login-btn">Login</a>
+                <a href="{% url 'platform_owner_login' %}" class="login-btn">Login</a>
                 <a href="{% url 'school_application' %}" class="nav-cta">Get Started</a>
             </div>
         </div>

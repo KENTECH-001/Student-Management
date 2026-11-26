@@ -357,51 +357,63 @@ class SchoolPayment(models.Model):
     used_for_renewal = models.BooleanField(default=False)
 
     
+    
     def clean(self):
         super().clean()
 
         if not self.application and not self.school:
             raise ValidationError(
-                "A payment must belong to an application or a school.")
+                "A payment must belong to an application or a school."
+            )
 
         if self.application and self.school:
             raise ValidationError(
-                "A payment cannot belong to both an application and a school.")
+                "A payment cannot belong to both an application and a school."
+            )
 
         if self.amount is not None and self.amount <= 0:
             raise ValidationError(
-                "Payment amount must be greater than zero.")
+                "Payment amount must be greater than zero."
+            )
 
         if self.status == 'paid' and not self.payment_date:
             raise ValidationError(
-                "Paid payments must have a payment date.")
+                "Paid payments must have a payment date."
+            )
 
+        # Application payments
         if self.application:
             if self.payment_method != self.application.payment_method:
                 raise ValidationError({
-                    "payment_method": "Payment method must match the application." })
+                    "payment_method": "Payment method must match the application."
+                })
 
-        if self.amount != self.application.quoted_amount:
-            raise ValidationError({
-                "amount": "Payment amount must match the application's quoted amount."})
+            if self.payment_type != 'setup':
+                raise ValidationError({
+                    "payment_type": "Application payments must be setup payments."
+                })
 
+            if self.amount != self.application.quoted_amount:
+                raise ValidationError({
+                    "amount": "Payment amount must match the application's quoted amount."
+                })
+
+        # Subscription renewal payments
         if self.used_for_renewal:
             if self.payment_type != 'hosting':
                 raise ValidationError({
-                'used_for_renewal': 'Only hosting payments can be used for subscription renewal.'})
+                    'used_for_renewal': 'Only hosting payments can be used for subscription renewal.'
+                })
 
-        if self.status != 'paid':
+            if self.status != 'paid':
                 raise ValidationError({
-                    'used_for_renewal': 'Only confirmed payments can be used for renewal.'})
+                    'used_for_renewal': 'Only confirmed payments can be used for renewal.'
+                })
 
-        if not self.school:
-            raise ValidationError({
-                'school': 'A renewal payment must belong to a registered school.'
-            })
-
-
-
-    
+            if not self.school:
+                raise ValidationError({
+                    'school': 'A renewal payment must belong to a registered school.'
+                })
 
     class Meta:
         constraints = [

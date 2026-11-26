@@ -135,14 +135,14 @@ def school_admin_password_required(view_func):
     def wrapper(request, *args, **kwargs):
 
         if not request.user.is_authenticated:
-            return redirect('login_school_admin')
+            return redirect('school_admin_login')
 
         if not hasattr(request.user, 'school_admin'):
             messages.error(
                 request,
                 'You are not authorised to access this page.'
             )
-            return redirect('login_school_admin')
+            return redirect('school_admin_login')
 
         school_admin = request.user.school_admin
 
@@ -152,7 +152,7 @@ def school_admin_password_required(view_func):
                 request,
                 'Your administrator account is currently inactive.'
             )
-            return redirect('login_school_admin')
+            return redirect('school_admin_login')
 
         if not school_admin.school.is_active:
             auth.logout(request)
@@ -160,7 +160,7 @@ def school_admin_password_required(view_func):
                 request,
                 'This school account is currently inactive.'
             )
-            return redirect('login_school_admin')
+            return redirect('school_admin_login')
 
         if school_admin.must_change_password:
             return redirect('change_school_admin_password')
@@ -216,22 +216,24 @@ def admin_required(view_func):
 
 
 
-def login_admin(request):
+def platform_owner_login(request):
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
+
         user = auth.authenticate(
+            request,
             username=username,
             password=password
         )
-        if user is not None and user.is_superuser:
+
+        if user is not None and user.is_superuser and user.is_active:
             auth.login(request, user)
-            return redirect('admin_dashboard')
+            return redirect('platform_owner_dashboard')
+
         messages.error(request, 'Invalid Credentials')
-        return redirect('login_admin')
 
-    return render(request, 'login_admin.html')
-
+    return render(request, 'platform_owner_login.html')
 
 
 @admin_required
@@ -555,7 +557,7 @@ def register_student(request):
 
 
 
-def login_student(request):
+def school_student_login(request):
     if request.method == 'POST':
         username = request.POST.get('student_id')
         password = request.POST.get('password')
@@ -574,11 +576,11 @@ def login_student(request):
                 request,
                 'This account is not a student account!'
             )
-            return redirect('login_student')
+            return redirect('school_student_login')
 
         messages.error(request, 'Invalid Credentials')
-        return redirect('login_student')
-    return render(request, 'login_student.html')
+        return redirect('school_student_login')
+    return render(request, 'school_student_login.html')
 
 
 
@@ -620,7 +622,7 @@ def new_student(request):
 
 
 
-def login_teacher(request):
+def school_teacher_login(request):
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
@@ -639,12 +641,12 @@ def login_teacher(request):
                 request,
                 'This account is not a teacher account!'
             )
-            return redirect('login_teacher')
+            return redirect('school_teacher_login')
 
         messages.error(request, 'Invalid credentials!')
-        return redirect('login_teacher')
+        return redirect('school_teacher_login')
 
-    return render(request, 'login_teacher.html')
+    return render(request, 'school_teacher_login.html')
 
 
 
@@ -968,6 +970,7 @@ def delete_private_receipt(public_id):
 
 
 
+
 def school_application(request):
     if request.method == 'POST':
         application = SchoolApplication(
@@ -999,18 +1002,35 @@ def school_application(request):
             # Prevent local file storage
             application.receipt = None
 
-            # Save application inside a database transaction
+            # Save application and payment together
             with transaction.atomic():
                 application.full_clean()
                 application.save()
 
-            if getattr(settings, 'WHATSAPP_NOTIFICATIONS_ENABLED', False):
-                send_whatsapp_notification(application)
+                payment = SchoolPayment(
+                    application=application,
+                    payment_method=application.payment_method,
+                    payment_type='setup',
+                    amount=application.quoted_amount,
+                    status='pending'
+                )
+
+                payment.full_clean()
+                payment.save()
+
+            # Send notification after successful database save
+            email_sent = send_school_application_email(application)
+
+            if email_sent:
+                print("School application notification email sent successfully.")
+            else:
+                print("Application saved, but email notification failed.")
 
             messages.success(
                 request,
                 'Your application has been submitted successfully!'
             )
+
             return redirect('index')
 
         except ValidationError as e:
@@ -1037,58 +1057,125 @@ def school_application(request):
 
 
 
-def send_whatsapp_notification(application):
-    url = (
-        f"https://graph.facebook.com/"
-        f"{settings.WHATSAPP_API_VERSION}/"
-        f"{settings.WHATSAPP_PHONE_NUMBER_ID}/messages")
-    
+def send_school_application_email(application):
+    url = "https://api.brevo.com/v3/smtp/email"
+
+    api_key = settings.BREVO_API_KEY
+    sender_email = settings.DEFAULT_FROM_EMAIL
+    recipient_email = settings.SCHOOL_APPLICATION_NOTIFICATION_EMAIL
+
+    if not api_key or not sender_email or not recipient_email:
+        print("School application email error: Missing email configuration.")
+        return False
+
     headers = {
-        "Authorization": f"Bearer {settings.WHATSAPP_ACCESS_TOKEN}",
-        "Content-Type": "application/json",
+        "accept": "application/json",
+        "api-key": api_key,
+        "content-type": "application/json"
     }
 
-    payload = {
-        "messaging_product": "whatsapp",
-        "to": settings.WHATSAPP_OWNER_NUMBER,
-        "type": "template",
-        "template": {
-            "name": "new_school_application",
-            "language": {
-                "code": "en"
-            },
-            "components": [
-                {
-                    "type": "body",
-                    "parameters": [
-                        {"type": "text", "text": application.school_name},
-                        {"type": "text", "text": application.contact_name},
-                        {"type": "text", "text": application.email},
-                        {"type": "text", "text": application.whatsapp_number},
-                        {"type": "text", "text": application.payment_method},
-                        {"type": "text", "text": str(application.quoted_amount)},
-                    ],
-                }
-            ],
+    data = {
+        "sender": {
+            "name": "EduManage",
+            "email": sender_email
         },
+        "to": [
+            {"email": recipient_email}
+        ],
+        "subject": f"New School Application - {application.school_name}",
+        "textContent": f"""
+        A new school application has been submitted.
+
+        Application Reference: {application.pk}
+
+        School Name: {application.school_name}
+        Contact Person: {application.contact_name}
+        Email: {application.email}
+        WhatsApp Number: {application.whatsapp_number}
+        School Address: {application.school_address}
+        Payment Method: {application.payment_method}
+        Quoted Amount: ₦{application.quoted_amount}
+
+        Please log in to your EduManage Platform Owner dashboard to review this application.
+        """
     }
 
     try:
         response = requests.post(
             url,
             headers=headers,
-            json=payload,
-            timeout=15
+            json=data,
+            timeout=20
+        )
+        response.raise_for_status()
+
+        print("School application notification email sent successfully.")
+        return True
+
+    except requests.RequestException as e:
+        print("School application email error:", e)
+
+        if e.response is not None:
+            print("Brevo response:", e.response.text)
+
+        return False
+
+
+
+
+
+def send_school_application_email(application):
+    url = "https://api.brevo.com/v3/smtp/email"
+
+    headers = {
+        "accept": "application/json",
+        "api-key": settings.BREVO_API_KEY,
+        "content-type": "application/json"
+    }
+
+    data = {
+        "sender": {
+            "name": "EduManage",
+            "email": settings.DEFAULT_FROM_EMAIL
+        },
+        "to": [
+            {"email": 'edumanage017@gmail.com'}
+        ],
+        "subject": "New School Application - EduManage",
+        "textContent": f"""
+A new school application has been submitted.
+
+School Name: {application.school_name}
+Contact Person: {application.contact_name}
+Email: {application.email}
+WhatsApp Number: {application.whatsapp_number}
+School Address: {application.school_address}
+Payment Method: {application.payment_method}
+Quoted Amount: ₦{application.quoted_amount}
+
+Please log in to your EduManage Platform Owner dashboard
+to review this application.
+"""
+    }
+
+    try:
+        response = requests.post(
+            url,
+            headers=headers,
+            json=data,
+            timeout=20
         )
 
         response.raise_for_status()
         return True
 
     except requests.RequestException as e:
-        print("WhatsApp notification error:", e)
+        print("School application email error:", e)
+
+        if e.response is not None:
+            print("Brevo response:", e.response.text)
+
         return False
-
-
 
 
 
@@ -1569,9 +1656,7 @@ def create_school_admin(request):
 
 
 
-
-
-def login_school_admin(request):
+def school_admin_login(request):
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
@@ -1597,14 +1682,14 @@ def login_school_admin(request):
                         request,
                         'Your administrator account is currently inactive. Please contact the platform owner.'
                     )
-                    return redirect('login_school_admin')
+                    return redirect('school_admin_login')
 
                 if not school_admin.school.is_active:
                     messages.error(
                         request,
                         'This school account is currently inactive.'
                     )
-                    return redirect('login_school_admin')
+                    return redirect('school_admin_login')
 
                 auth.login(request, user)
 
@@ -1617,12 +1702,12 @@ def login_school_admin(request):
                 request,
                 'This account is not a school administrator account.'
             )
-            return redirect('login_school_admin')
+            return redirect('school_admin_login')
 
         messages.error(request, 'Invalid credentials!')
-        return redirect('login_school_admin')
+        return redirect('school_admin_login')
 
-    return render(request, 'login_school_admin.html')
+    return render(request, 'school_admin_login.html')
 
 
 
@@ -1637,7 +1722,7 @@ def login_school_admin(request):
 def change_school_admin_password(request):
     if not hasattr(request.user, 'school_admin'):
         messages.error(request, 'You are not authorised to access this page.')
-        return redirect('login_school_admin')
+        return redirect('school_admin_login')
 
     school_admin = request.user.school_admin
 
@@ -1691,7 +1776,7 @@ def school_admin_required(view_func):
             and hasattr(user, 'school_admin')
             and user.school_admin.school.is_active
         ),
-        login_url='login_school_admin'
+        login_url='school_admin_login'
     )(view_func)
 
 

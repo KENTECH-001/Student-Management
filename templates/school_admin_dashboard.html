@@ -1,0 +1,429 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ school.school_name }} | EduManage</title>
+
+    <link rel="stylesheet" href="{% static 'school_admin_dashboard.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>Edu<span>Manage</span></h2>
+            <small>SCHOOL MANAGEMENT</small>
+        </div>
+
+        <div class="school-label">
+            <span class="school-dot"></span>
+            {{ school.school_name }}
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="{% url 'school_admin_dashboard' %}" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="{% url 'student_details' %}" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+            <a href="{% url 'list_teacher' %}" class="nav-link">
+                <span class="nav-icon">♧</span>
+                Teachers
+            </a>
+
+            <a href="{% url 'student_class' %}" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Classes
+            </a>
+
+            <a href="{% url 'student_attendance' %}" class="nav-link">
+                <span class="nav-icon">✓</span>
+                Attendance
+            </a>
+
+            <a href="{% url 'admin_view_results' %}" class="nav-link">
+                <span class="nav-icon">▧</span>
+                Results
+            </a>
+
+            <a href="{% url 'upload_timetable' %}" class="nav-link">
+                <span class="nav-icon">▣</span>
+                Timetable
+            </a>
+
+            <p class="menu-title secondary-menu">ACCOUNT</p>
+
+            <a href="{% url 'admin_settings' %}" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-avatar">
+                {{ request.user.first_name|default:request.user.username|first|upper }}
+            </div>
+
+            <div class="admin-info">
+                <strong>
+                    {{ request.user.first_name|default:request.user.username }}
+                </strong>
+
+                <small>School Administrator</small>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-button">
+                        Logout
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your school overview.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="school-badge">
+                    <span></span>
+                    {{ school.school_name }}
+                </div>
+
+                <div class="profile-avatar">
+                    {{ request.user.first_name|default:request.user.username|first|upper }}
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Messages -->
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div>
+                <span class="welcome-label">SCHOOL ADMINISTRATION</span>
+
+                <h2>Welcome, {{ request.user.first_name|default:request.user.username }}!</h2>
+
+                <p>
+                    Manage your students, teachers and academic activities
+                    from one place.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">
+                <span>EDUMANAGE</span>
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon purple">♙</div>
+                    <span class="stat-label">STUDENTS</span>
+                </div>
+
+                <h2>{{ students_count }}</h2>
+                <p>Total registered students</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon teal">♧</div>
+                    <span class="stat-label">TEACHERS</span>
+                </div>
+
+                <h2>{{ teachers_count }}</h2>
+                <p>Total registered teachers</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon orange">▤</div>
+                    <span class="stat-label">CLASSES</span>
+                </div>
+
+                <h2>{{ classes_count }}</h2>
+                <p>Classes in your school</p>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Students -->
+        <section class="content-card">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Recent Students</h2>
+                    <p>Recently registered students in your school.</p>
+                </div>
+
+                <a href="{% url 'new_student' %}" class="primary-button">
+                    + Add Student
+                </a>
+
+            </div>
+
+            <div class="search-row">
+
+                <form action="{% url 'student_details' %}" method="GET">
+                    <input
+                        type="search"
+                        name="search"
+                        placeholder="Search students..."
+                    >
+
+                    <button type="submit">Search</button>
+                </form>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>STUDENT</th>
+                            <th>STUDENT ID</th>
+                            <th>CLASS</th>
+                            <th>EMAIL</th>
+                            <th>GENDER</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in recent_students %}
+
+                            <tr>
+
+                                <td>
+                                    <div class="student-info">
+
+                                        <div class="student-avatar">
+                                            {{ student.firstName|first|upper }}
+                                        </div>
+
+                                        <strong>
+                                            {{ student.firstName }}
+                                            {{ student.surname }}
+                                        </strong>
+
+                                    </div>
+                                </td>
+
+                                <td>{{ student.student_id }}</td>
+
+                                <td>{{ student.assigned_class_name }}</td>
+
+                                <td>{{ student.email|default:"Not provided" }}</td>
+
+                                <td>
+                                    <span class="gender-badge">
+                                        {{ student.gender }}
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    No student records found yet.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+
+                <span>Showing recently registered students</span>
+
+                <a href="{% url 'list_students' %}">
+                    View all students →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom Sections -->
+        <section class="bottom-grid">
+
+            <!-- Quick Actions -->
+            <div class="content-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Frequently used administrative tasks.</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a href="{% url 'new_student' %}">
+                        <span class="action-icon purple">＋</span>
+                        <span>Register Student</span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="{% url 'register_teacher' %}">
+                        <span class="action-icon teal">＋</span>
+                        <span>Register Teacher</span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="{% url 'list_teacher' %}">
+                        <span class="action-icon orange">♧</span>
+                        <span>Manage Teachers</span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="{% url 'count' %}">
+                        <span class="action-icon blue">▤</span>
+                        <span>Manage Classes</span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="{% url 'student_attendance' %}">
+                        <span class="action-icon green">✓</span>
+                        <span>View Attendance</span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="{% url 'admin_view_results' %}">
+                        <span class="action-icon purple">▧</span>
+                        <span>Manage Results</span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="{% url 'upload_timetable' %}">
+                        <span class="action-icon teal">▣</span>
+                        <span>Upload Timetable</span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                    <a href="{% url 'admin_settings' %}">
+                        <span class="action-icon blue">⚙</span>
+                        <span>School Settings</span>
+                        <span class="action-arrow">→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- School Overview -->
+            <div class="content-card overview-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>School Overview</h2>
+                        <p>Your school at a glance.</p>
+                    </div>
+                </div>
+
+                <div class="school-overview">
+
+                    <div class="overview-logo">
+                        {{ school.school_name|first|upper }}
+                    </div>
+
+                    <h3>{{ school.school_name }}</h3>
+
+                    <span class="school-status">
+                        Active School
+                    </span>
+
+                </div>
+
+                <div class="overview-divider"></div>
+
+                <div class="overview-item">
+                    <span>Total Students</span>
+                    <strong>{{ students_count }}</strong>
+                </div>
+
+                <div class="overview-item">
+                    <span>Total Teachers</span>
+                    <strong>{{ teachers_count }}</strong>
+                </div>
+
+                <div class="overview-item">
+                    <span>Total Classes</span>
+                    <strong>{{ classes_count }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 EduManage. All rights reserved.</p>
+            <span>School Management Platform</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

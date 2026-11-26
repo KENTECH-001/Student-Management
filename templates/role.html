@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -5,39 +6,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Select Role | Student Management System</title>
+
+    <title>Select Your Role | School Portal</title>
 
     <link rel="stylesheet" href="{% static 'role.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <div class="role-container">
+    <main class="role-page">
 
-        <h1>Welcome Back</h1>
-        <p class="subtitle">Please select your account type to continue.</p>
+        <header class="page-header">
 
-        <h2>Login as:</h2>
+            <div class="brand">
+                <div class="brand-icon">S</div>
 
-        <div class="role-options">
+                <div>
+                    <h2>{{ school.school_name|default:"School Portal" }}</h2>
+                    <span>STUDENT MANAGEMENT PORTAL</span>
+                </div>
+            </div>
 
-            <a href="{% url 'login_admin' %}" class="role-btn">
-                <span class="role-icon">🛡️</span>
-                <span>Admin</span>
-            </a>
+        </header>
 
-            <a href="{% url 'login_teacher' %}" class="role-btn">
-                <span class="role-icon">👨‍🏫</span>
-                <span>Teacher</span>
-            </a>
 
-            <a href="{% url 'login_student' %}" class="role-btn">
-                <span class="role-icon">🎓</span>
-                <span>Student</span>
-            </a>
+        <section class="role-container">
 
-        </div>
+            <div class="intro">
 
-    </div>
+                <span class="intro-label">WELCOME TO YOUR SCHOOL PORTAL</span>
+
+                <h1>How would you like to <span>continue?</span></h1>
+
+                <p>
+                    Please select your role to access your account
+                    and continue to your dashboard.
+                </p>
+
+            </div>
+
+
+            <div class="role-grid">
+
+
+                <!-- School Admin -->
+                <a href="{% url 'school_admin_login' %}" class="role-card">
+
+                    <div class="role-icon admin-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3L20 7V12C20 16.5 16.6 20.2 12 21C7.4 20.2 4 16.5 4 12V7L12 3Z"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linejoin="round"/>
+                            <path d="M9 12L11 14L15.5 9.5"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <div class="role-content">
+
+                        <span class="role-tag">ADMINISTRATION</span>
+
+                        <h2>School Admin</h2>
+
+                        <p>
+                            Manage students, teachers, classes,
+                            attendance, results and school activities.
+                        </p>
+
+                    </div>
+
+                    <div class="role-action">
+                        <span>Continue as School Admin</span>
+                        <span class="arrow">→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- Teacher -->
+                <a href="{% url 'school_teacher_login' %}" class="role-card">
+
+                    <div class="role-icon teacher-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M3 10L12 4L21 10L12 16L3 10Z"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linejoin="round"/>
+                            <path d="M7 13V17C9.8 19.5 14.2 19.5 17 17V13"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round"/>
+                            <path d="M21 10V16"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <div class="role-content">
+
+                        <span class="role-tag">TEACHING PORTAL</span>
+
+                        <h2>Teacher</h2>
+
+                        <p>
+                            Access your assigned classes, record attendance,
+                            manage results and view your timetable.
+                        </p>
+
+                    </div>
+
+                    <div class="role-action">
+                        <span>Continue as Teacher</span>
+                        <span class="arrow">→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- Student -->
+                <a href="{% url 'school_student_login' %}" class="role-card">
+
+                    <div class="role-icon student-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3L21 8L12 13L3 8L12 3Z"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linejoin="round"/>
+                            <path d="M7 11V16C9.8 18.5 14.2 18.5 17 16V11"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round"/>
+                            <path d="M21 8V15"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <div class="role-content">
+
+                        <span class="role-tag">STUDENT PORTAL</span>
+
+                        <h2>Student</h2>
+
+                        <p>
+                            View your academic results, timetable,
+                            attendance and personal school information.
+                        </p>
+
+                    </div>
+
+                    <div class="role-action">
+                        <span>Continue as Student</span>
+                        <span class="arrow">→</span>
+                    </div>
+
+                </a>
+
+
+            </div>
+
+
+            <div class="help-text">
+                <span class="help-icon">?</span>
+                <p>
+                    Having trouble accessing your account?
+                    Please contact your school administrator.
+                </p>
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+
+            <p>© 2026 {{ school.school_name|default:"School Portal" }}. All rights reserved.</p>
+
+            <span>Powered by EduManage</span>
+
+        </footer>
+
+    </main>
 
 </body>
 </html>
