@@ -15,6 +15,7 @@ urlpatterns = [
     path('pricing', views.pricing, name='pricing'),
     path('how_it_works', views.how_it_works, name='how_it_works'),
     path('contact', views.contact, name='contact'),
+    path('schools/<slug:slug>/', views.school_website, name='school_website'),
 
     # PLATFORM OWNER AUTHENTICATION
 

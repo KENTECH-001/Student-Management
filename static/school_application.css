@@ -1,9 +1,9 @@
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 /* ==============================
    GENERAL
 ================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
     --primary: #102b50;
@@ -31,7 +31,6 @@ body {
 a {
     text-decoration: none;
 }
-
 
 /* ==============================
    HEADER
@@ -75,7 +74,6 @@ a {
     color: var(--secondary);
 }
 
-
 /* ==============================
    APPLICATION INTRO
 ================================= */
@@ -85,7 +83,7 @@ a {
 }
 
 .application-intro {
-    max-width: 650px;
+    max-width: 700px;
     margin: 0 auto 40px;
     text-align: center;
 }
@@ -120,13 +118,12 @@ a {
     font-size: 15px;
 }
 
-
 /* ==============================
    APPLICATION CARD
 ================================= */
 
 .application-card {
-    max-width: 760px;
+    max-width: 850px;
     margin: auto;
     padding: 42px;
     background: var(--white);
@@ -153,6 +150,32 @@ a {
     font-size: 14px;
 }
 
+/* ==============================
+   FORM SECTIONS
+================================= */
+
+.form-section {
+    margin-bottom: 38px;
+}
+
+.section-heading {
+    padding-bottom: 16px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading h3 {
+    color: var(--primary);
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--text);
+    font-size: 13px;
+}
 
 /* ==============================
    FORM ELEMENTS
@@ -214,6 +237,35 @@ a {
     color: #a4afbd;
 }
 
+.form-group small {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* File uploads */
+
+.form-group input[type="file"] {
+    height: auto;
+    min-height: 50px;
+    padding: 11px;
+    background: #fbfcfe;
+    cursor: pointer;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    padding: 9px 13px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 5px;
+    background: #e0f5f2;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
 
 /* ==============================
    PAYMENT INFORMATION
@@ -274,14 +326,6 @@ a {
     padding: 12px;
 }
 
-.receipt-group small {
-    display: block;
-    color: var(--text);
-    font-size: 12px;
-    margin-top: 8px;
-}
-
-
 /* ==============================
    APPLICATION NOTICE
 ================================= */
@@ -304,7 +348,6 @@ a {
     font-size: 12px;
     margin-top: 5px;
 }
-
 
 /* ==============================
    SUBMIT BUTTON
@@ -336,7 +379,6 @@ a {
     margin-top: 18px;
 }
 
-
 /* ==============================
    FOOTER
 ================================= */
@@ -351,7 +393,6 @@ a {
     color: #c3d0df;
     font-size: 12px;
 }
-
 
 /* ==============================
    RESPONSIVE DESIGN
@@ -394,5 +435,9 @@ a {
 
     .payment-option {
         padding: 17px;
+    }
+
+    .section-heading h3 {
+        font-size: 16px;
     }
 }

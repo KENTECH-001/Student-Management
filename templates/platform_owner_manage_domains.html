@@ -1,4 +1,4 @@
-
+```html
 {% load static %}
 
 <!DOCTYPE html>
@@ -86,6 +86,46 @@
     </section>
 
 
+    <!-- School Website URLs -->
+    <section class="domains-section">
+
+        <div class="section-heading">
+            <h2>School Website URLs</h2>
+
+            <p>
+                Click a link to visit the website of a registered school.
+            </p>
+        </div>
+
+        <div class="school-website-list">
+
+            {% for school in school_websites %}
+
+                <div class="school-website-item">
+
+                    <strong>{{ school.school_name }}</strong>
+
+                    <a
+                        href="/schools/{{ school.slug }}/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {{ request.scheme }}://{{ request.get_host }}/schools/{{ school.slug }}/
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p>No registered schools available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
     <!-- Add New Domain -->
     <section class="add-domain-section">
 
@@ -114,7 +154,6 @@
                 </select>
             </div>
 
-
             <div class="form-group">
                 <label for="domain">Domain Name</label>
 
@@ -126,7 +165,6 @@
                     required
                 >
             </div>
-
 
             <button type="submit" class="add-domain-btn">
                 Add Domain
@@ -153,7 +191,6 @@
             </p>
         </div>
 
-
         <div class="table-wrapper">
             <table>
 
@@ -168,7 +205,6 @@
                         <th>Actions</th>
                     </tr>
                 </thead>
-
 
                 <tbody>
 
@@ -296,3 +332,4 @@
 
 </body>
 </html>
+```

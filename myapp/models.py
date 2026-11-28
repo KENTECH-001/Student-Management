@@ -38,21 +38,76 @@ def _validate_user_school(user, school_id, field="user"):
         })
 
 
+
 class SchoolInfo(models.Model):
+    # Basic information
     school_name = models.CharField(max_length=200, unique=True)
-    school_logo = models.ImageField(upload_to="school_logos/", blank=True, null=True)
-    school_image = models.ImageField(upload_to="school_images/", blank=True, null=True)
+    school_address = models.TextField(blank=True, null=True)
+    school_email = models.EmailField(blank=True, null=True)
+    school_phone = models.CharField(max_length=20, blank=True, null=True)
+    school_motto = models.CharField(max_length=255, blank=True, null=True)
+    school_website = models.URLField(blank=True, null=True)
+
+    # School images
+    school_logo_url = models.URLField(
+        blank=True,
+        null=True
+    )
+
+    school_logo_public_id = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True
+    )
+
+    school_image_url = models.URLField(
+        blank=True,
+        null=True
+    )
+
+    school_image_public_id = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True
+    )
+    # School profile
+    school_description = models.TextField(blank=True, null=True)
+    mission = models.TextField(blank=True, null=True)
+    vision = models.TextField(blank=True, null=True)
+    school_achievements = models.TextField(blank=True, null=True)
+
+    # Additional details
+    school_type = models.CharField(max_length=50, blank=True, null=True)
+    founded_year = models.PositiveIntegerField(blank=True, null=True)
+    school_facilities = models.TextField(blank=True, null=True)
+    admission_information = models.TextField(blank=True, null=True)
+
+    # System information
     is_active = models.BooleanField(default=True)
     date_registered = models.DateTimeField(auto_now_add=True)
+    slug = models.SlugField(
+        max_length=220,
+        unique=True,
+        null=True,
+        blank=True
+    )
 
     def clean(self):
         if self.school_name:
             self.school_name = self.school_name.strip()
+
             if not self.school_name:
-                raise ValidationError({"school_name": "School name cannot be empty."})
+                raise ValidationError({
+                    "school_name": "School name cannot be empty."
+                })
+
+        if self.founded_year and self.founded_year > timezone.now().year:
+            raise ValidationError({
+                "founded_year": "Founded year cannot be in the future."
+            })
 
     def __str__(self):
-        return self.school_name        
+        return self.school_name
 
 
 
@@ -90,6 +145,47 @@ class SchoolApplication(models.Model):
         max_length=20,
         choices=PAYMENT_METHODS
     )
+    # Official school contact information
+    school_email = models.EmailField(blank=True, null=True)
+    school_phone = models.CharField(max_length=20, blank=True, null=True)
+    school_motto = models.CharField(max_length=255, blank=True, null=True)
+    school_website = models.URLField(blank=True, null=True)
+
+    #School Image
+
+    school_logo_url = models.URLField(
+        blank=True,
+        null=True
+    )
+
+    school_logo_public_id = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True
+    )
+
+    school_image_url = models.URLField(
+        blank=True,
+        null=True
+    )
+
+    school_image_public_id = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True
+    )
+
+    # School profile
+    school_description = models.TextField(blank=True, null=True)
+    mission = models.TextField(blank=True, null=True)
+    vision = models.TextField(blank=True, null=True)
+    school_achievements = models.TextField(blank=True, null=True)
+
+    # Additional school information
+    school_type = models.CharField(max_length=50, blank=True, null=True)
+    founded_year = models.PositiveIntegerField(blank=True, null=True)
+    school_facilities = models.TextField(blank=True, null=True)
+    admission_information = models.TextField(blank=True, null=True)
 
     quoted_amount = models.DecimalField(
         max_digits=10,

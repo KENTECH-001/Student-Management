@@ -24,9 +24,9 @@
         <span class="section-label">GET STARTED WITH EDUMANAGE</span>
         <h1>Bring Your School <span>Online.</span></h1>
         <p>
-            Complete the application form below. We'll review your
-            information and guide you through setting up your school's
-            management platform.
+            Tell us about your school. The information you provide
+            will help us create a professional website and management
+            platform for your institution.
         </p>
     </div>
 
@@ -34,7 +34,7 @@
 
         <div class="form-heading">
             <h2>School Application</h2>
-            <p>Enter your school's information accurately.</p>
+            <p>Complete the sections below with accurate information.</p>
         </div>
 
         <form method="POST"
@@ -43,113 +43,295 @@
 
             {% csrf_token %}
 
-            <div class="form-group">
-                <label for="school_name">School Name</label>
-                <input
-                    type="text"
-                    id="school_name"
-                    name="school_name"
-                    placeholder="Enter your school's name"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="contact_name">Contact Person</label>
-                <input
-                    type="text"
-                    id="contact_name"
-                    name="contact_name"
-                    placeholder="Enter your full name"
-                    required
-                >
-            </div>
-
-            <div class="form-row">
+            <!-- APPLICANT INFORMATION -->
+            <div class="form-section">
+                <div class="section-heading">
+                    <h3>01. Applicant Information</h3>
+                    <p>Tell us who is submitting this application.</p>
+                </div>
 
                 <div class="form-group">
-                    <label for="email">Email Address</label>
+                    <label for="school_name">School Name *</label>
                     <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="example@email.com"
+                        type="text"
+                        id="school_name"
+                        name="school_name"
+                        placeholder="Enter your school's name"
                         required
                     >
                 </div>
 
                 <div class="form-group">
-                    <label for="whatsapp_number">WhatsApp Number</label>
+                    <label for="contact_name">Contact Person *</label>
                     <input
-                        type="tel"
-                        id="whatsapp_number"
-                        name="whatsapp_number"
-                        placeholder="+234..."
+                        type="text"
+                        id="contact_name"
+                        name="contact_name"
+                        placeholder="Enter your full name"
                         required
                     >
                 </div>
 
-            </div>
-
-            <div class="form-group">
-                <label for="school_address">School Address</label>
-                <textarea
-                    id="school_address"
-                    name="school_address"
-                    rows="3"
-                    placeholder="Enter your school's address"
-                    required
-                ></textarea>
-            </div>
-
-            <div class="form-group">
-                <label for="payment_method">Choose Payment Method</label>
-                <select
-                    id="payment_method"
-                    name="payment_method"
-                    required
-                >
-                    <option value="">Select a payment method</option>
-                    <option value="whatsapp">WhatsApp</option>
-                    <option value="bank_transfer">Bank Transfer</option>
-                </select>
-            </div>
-
-            <div class="payment-information">
-
-                <div class="payment-option whatsapp-info">
-                    <h3>WhatsApp Payment</h3>
-                    <p>
-                        After submitting your application, we'll contact
-                        you through WhatsApp with the payment instructions.
-                    </p>
-                </div>
-
-                <div class="payment-option bank-info">
-                    <h3>Bank Transfer</h3>
-                    <p>
-                        Transfer the application fee to the bank account
-                        provided by EduManage.
-                    </p>
-
-                    <div class="bank-details">
-                        <p><strong>Bank Name:</strong> [Your Bank Name]</p>
-                        <p><strong>Account Name:</strong> [Your Account Name]</p>
-                        <p><strong>Account Number:</strong> [Your Account Number]</p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Applicant Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="example@email.com"
+                            required
+                        >
                     </div>
 
-                    <div class="form-group receipt-group">
-                        <label for="receipt">Upload Payment Receipt</label>
+                    <div class="form-group">
+                        <label for="whatsapp_number">Applicant WhatsApp Number *</label>
+                        <input
+                            type="tel"
+                            id="whatsapp_number"
+                            name="whatsapp_number"
+                            placeholder="+234..."
+                            required
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCHOOL PROFILE -->
+            <div class="form-section">
+                <div class="section-heading">
+                    <h3>02. School Profile</h3>
+                    <p>Provide the official information visitors should see on your school website.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="school_address">School Address *</label>
+                    <textarea
+                        id="school_address"
+                        name="school_address"
+                        rows="3"
+                        placeholder="Enter your school's complete address"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="school_email">Official School Email</label>
+                        <input
+                            type="email"
+                            id="school_email"
+                            name="school_email"
+                            placeholder="info@yourschool.com"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="school_phone">Official School Phone</label>
+                        <input
+                            type="tel"
+                            id="school_phone"
+                            name="school_phone"
+                            placeholder="+234..."
+                        >
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="school_motto">School Motto</label>
+                        <input
+                            type="text"
+                            id="school_motto"
+                            name="school_motto"
+                            placeholder="Enter your school's motto"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="school_website">Existing School Website</label>
+                        <input
+                            type="url"
+                            id="school_website"
+                            name="school_website"
+                            placeholder="https://www.yourschool.com"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="school_type">School Type</label>
+                        <select id="school_type" name="school_type">
+                            <option value="">Select school type</option>
+                            <option value="Private">Private</option>
+                            <option value="Public">Public</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="founded_year">Year Established</label>
+                        <input
+                            type="number"
+                            id="founded_year"
+                            name="founded_year"
+                            min="1800"
+                            max="2026"
+                            placeholder="e.g. 2010"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="school_description">About the School</label>
+                    <textarea
+                        id="school_description"
+                        name="school_description"
+                        rows="5"
+                        placeholder="Tell visitors about your school, its history and educational approach..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="mission">School Mission</label>
+                    <textarea
+                        id="mission"
+                        name="mission"
+                        rows="3"
+                        placeholder="What is your school's mission?"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="vision">School Vision</label>
+                    <textarea
+                        id="vision"
+                        name="vision"
+                        rows="3"
+                        placeholder="What is your school's vision?"
+                    ></textarea>
+                </div>
+            </div>
+
+            <!-- ACHIEVEMENTS AND FACILITIES -->
+            <div class="form-section">
+                <div class="section-heading">
+                    <h3>03. Achievements and Facilities</h3>
+                    <p>Highlight what makes your school special.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="school_achievements">School Achievements</label>
+                    <textarea
+                        id="school_achievements"
+                        name="school_achievements"
+                        rows="4"
+                        placeholder="Mention awards, competitions, academic achievements and other accomplishments..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="school_facilities">School Facilities</label>
+                    <textarea
+                        id="school_facilities"
+                        name="school_facilities"
+                        rows="4"
+                        placeholder="e.g. Library, science laboratory, computer laboratory, sports facilities..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="admission_information">Admission Information</label>
+                    <textarea
+                        id="admission_information"
+                        name="admission_information"
+                        rows="4"
+                        placeholder="Provide information about admission requirements and how parents can apply..."
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="school_logo">School Logo</label>
                         <input
                             type="file"
-                            id="receipt"
-                            name="receipt"
+                            id="school_logo"
+                            name="school_logo"
                             accept="image/*"
                         >
-                        <small>Upload a clear image of your transfer receipt.</small>
+                        <small>Upload your official school logo, if available.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="school_image">School Building Image</label>
+                        <input
+                            type="file"
+                            id="school_image"
+                            name="school_image"
+                            accept="image/*"
+                        >
+                        <small>Upload a photograph of your school, if available.</small>
                     </div>
                 </div>
+            </div>
 
+            <!-- PAYMENT INFORMATION -->
+            <div class="form-section">
+                <div class="section-heading">
+                    <h3>04. Payment Information</h3>
+                    <p>Choose your preferred application payment method.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="payment_method">Choose Payment Method *</label>
+                    <select
+                        id="payment_method"
+                        name="payment_method"
+                        required
+                    >
+                        <option value="">Select a payment method</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                    </select>
+                </div>
+
+                <div class="payment-information">
+
+                    <div class="payment-option whatsapp-info">
+                        <h3>WhatsApp Payment</h3>
+                        <p>
+                            After submitting your application, we'll provide
+                            payment instructions through the agreed contact process.
+                        </p>
+                    </div>
+
+                    <div class="payment-option bank-info">
+                        <h3>Bank Transfer</h3>
+                        <p>
+                            Transfer the application fee to the bank account
+                            provided by EduManage.
+                        </p>
+
+                        <div class="bank-details">
+                            <p><strong>Bank Name:</strong> [Your Bank Name]</p>
+                            <p><strong>Account Name:</strong> [Your Account Name]</p>
+                            <p><strong>Account Number:</strong> [Your Account Number]</p>
+                        </div>
+
+                        <div class="form-group receipt-group">
+                            <label for="receipt">Upload Payment Receipt *</label>
+                            <input
+                                type="file"
+                                id="receipt"
+                                name="receipt"
+                                accept="image/*"
+                            >
+                            <small>Upload a clear image of your transfer receipt.</small>
+                        </div>
+                    </div>
+
+                </div>
             </div>
 
             <div class="application-notice">
@@ -174,10 +356,8 @@
 </main>
 
 <footer class="application-footer">
-    <p>© 2026 EduManage. All rights reserved.</p>
+    <p>© {% now "Y" %} EduManage. All rights reserved.</p>
 </footer>
-
-
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -196,7 +376,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (selectedMethod === 'whatsapp') {
             whatsappInfo.style.display = 'block';
-        } 
+        }
         else if (selectedMethod === 'bank_transfer') {
             bankInfo.style.display = 'block';
             receiptInput.required = true;
@@ -204,12 +384,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     paymentMethod.addEventListener('change', updatePaymentSection);
-
     updatePaymentSection();
 
 });
 </script>
-
 
 </body>
 </html>

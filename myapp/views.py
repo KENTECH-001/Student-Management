@@ -3,7 +3,7 @@ import requests
 
 import secrets
 import string
-
+from django.utils.text import slugify
 from django.core.mail import send_mail
 
 from functools import wraps
@@ -955,6 +955,22 @@ def upload_private_receipt(receipt_file):
 
 
 
+def upload_school_image(image_file, folder):
+    result = uploader.upload(
+        image_file,
+        folder=folder,
+        resource_type='image',
+        type='upload'
+    )
+
+    return {
+        'url': result['secure_url'],
+        'public_id': result['public_id']
+    }
+
+
+
+
 
 
 def delete_private_receipt(public_id):
@@ -968,30 +984,88 @@ def delete_private_receipt(public_id):
 
 
 
+def delete_school_image(public_id):
+    uploader.destroy(
+        public_id,
+        resource_type='image',
+        type='upload'
+    )
+
+
 
 
 
 def school_application(request):
     if request.method == 'POST':
         application = SchoolApplication(
+            # Applicant information
             school_name=request.POST.get('school_name'),
             contact_name=request.POST.get('contact_name'),
             email=request.POST.get('email'),
             whatsapp_number=request.POST.get('whatsapp_number'),
+
+            # School information
             school_address=request.POST.get('school_address'),
+            school_email=request.POST.get('school_email'),
+            school_phone=request.POST.get('school_phone'),
+            school_motto=request.POST.get('school_motto'),
+            school_website=request.POST.get('school_website'),
+
+            school_description=request.POST.get('school_description'),
+            mission=request.POST.get('mission'),
+            vision=request.POST.get('vision'),
+            school_achievements=request.POST.get('school_achievements'),
+
+            school_type=request.POST.get('school_type'),
+            founded_year=request.POST.get('founded_year') or None,
+            school_facilities=request.POST.get('school_facilities'),
+            admission_information=request.POST.get('admission_information'),
+
+            # Payment information
             payment_method=request.POST.get('payment_method'),
             quoted_amount=100000,
         )
 
+        # Uploaded files
         receipt_file = request.FILES.get('receipt')
+        school_logo_file = request.FILES.get('school_logo')
+        school_image_file = request.FILES.get('school_image')
+
+        # Track uploaded Cloudinary assets
         uploaded_public_id = None
+        uploaded_images = []
+        application_saved = False
 
         try:
-            # Validate application details and receipt
+            # Upload school logo
+            if school_logo_file:
+                logo_result = upload_school_image(
+                    school_logo_file,
+                    'edumanage/school_logos'
+                )
+
+                application.school_logo_url = logo_result['url']
+                application.school_logo_public_id = logo_result['public_id']
+
+                uploaded_images.append(logo_result['public_id'])
+
+            # Upload school building image
+            if school_image_file:
+                image_result = upload_school_image(
+                    school_image_file,
+                    'edumanage/school_images'
+                )
+
+                application.school_image_url = image_result['url']
+                application.school_image_public_id = image_result['public_id']
+
+                uploaded_images.append(image_result['public_id'])
+
+            # Validate application details
             application.receipt = receipt_file
             application.full_clean()
 
-            # Upload receipt privately to Cloudinary
+            # Upload payment receipt privately to Cloudinary
             if receipt_file:
                 upload_result = upload_private_receipt(receipt_file)
                 uploaded_public_id = upload_result['public_id']
@@ -999,7 +1073,7 @@ def school_application(request):
                 application.receipt_public_id = uploaded_public_id
                 application.receipt_format = upload_result['format']
 
-            # Prevent local file storage
+            # Prevent local receipt storage
             application.receipt = None
 
             # Save application and payment together
@@ -1018,6 +1092,8 @@ def school_application(request):
                 payment.full_clean()
                 payment.save()
 
+            application_saved = True
+
             # Send notification after successful database save
             email_sent = send_school_application_email(application)
 
@@ -1034,15 +1110,25 @@ def school_application(request):
             return redirect('index')
 
         except ValidationError as e:
-            if uploaded_public_id:
-                delete_private_receipt(uploaded_public_id)
+            # Clean up Cloudinary assets only if application was not saved
+            if not application_saved:
+                if uploaded_public_id:
+                    delete_private_receipt(uploaded_public_id)
+
+                for public_id in uploaded_images:
+                    delete_school_image(public_id)
 
             for error in e.messages:
                 messages.error(request, error)
 
         except Exception as e:
-            if uploaded_public_id:
-                delete_private_receipt(uploaded_public_id)
+            # Clean up Cloudinary assets only if application was not saved
+            if not application_saved:
+                if uploaded_public_id:
+                    delete_private_receipt(uploaded_public_id)
+
+                for public_id in uploaded_images:
+                    delete_school_image(public_id)
 
             print("Application submission error:", e)
 
@@ -1052,7 +1138,6 @@ def school_application(request):
             )
 
     return render(request, 'school_application.html')
-
 
 
 
@@ -1289,6 +1374,7 @@ def verify_school_payment(request):
 
 
 
+
 @admin_required
 def activate_school(request):
     if request.method != 'POST':
@@ -1317,6 +1403,7 @@ def activate_school(request):
                 )
                 return redirect('manage_school_applications')
 
+            # Verify setup payment
             payment_verified = SchoolPayment.objects.filter(
                 application=application,
                 payment_type='setup',
@@ -1330,17 +1417,59 @@ def activate_school(request):
                 )
                 return redirect('manage_school_applications')
 
+            # Generate a unique school slug
+            base_slug = slugify(application.school_name)
+            slug = base_slug or 'school'
+            counter = 1
+
+            while SchoolInfo.objects.filter(slug=slug).exists():
+                slug = f'{base_slug or "school"}-{counter}'
+                counter += 1
+
+            # Create school and transfer application information
             school = SchoolInfo(
+                # Basic information
                 school_name=application.school_name,
-                is_active=True
+                slug=slug,
+                is_active=True,
+
+                # Contact information
+                school_address=application.school_address,
+                school_email=application.school_email,
+                school_phone=application.school_phone,
+                school_website=application.school_website,
+
+                # School profile
+                school_motto=application.school_motto,
+                school_description=application.school_description,
+                mission=application.mission,
+                vision=application.vision,
+                school_achievements=application.school_achievements,
+
+                # Additional information
+                school_type=application.school_type,
+                founded_year=application.founded_year,
+                school_facilities=application.school_facilities,
+                admission_information=application.admission_information,
+
+                # Cloudinary school logo
+                school_logo_url=application.school_logo_url,
+                school_logo_public_id=application.school_logo_public_id,
+
+                # Cloudinary school building image
+                school_image_url=application.school_image_url,
+                school_image_public_id=application.school_image_public_id,
             )
+
             school.full_clean()
             school.save()
 
+            # Mark application as registered
             application.school = school
             application.status = 'registered'
             application.save(update_fields=['school', 'status'])
 
+            # Record activity
             log_school_activity(
                 school=school,
                 user=request.user,
@@ -1368,6 +1497,97 @@ def activate_school(request):
         )
 
     return redirect('manage_school_applications')
+
+
+
+
+def school_website(request, slug):
+    school = get_object_or_404(
+        SchoolInfo,
+        slug=slug,
+        is_active=True
+    )
+
+    return render(request, 'school_website.html', {
+        'school': school
+    })
+
+
+
+
+@admin_required
+def platform_owner_manage_domain_action(request, domain_id):
+    if request.method != 'POST':
+        return redirect('platform_owner_manage_domains')
+
+    action = request.POST.get('action')
+
+    domain = get_object_or_404(
+        SchoolDomain.objects.select_related('school'),
+        id=domain_id
+    )
+
+    try:
+        with transaction.atomic():
+            if action == 'verify':
+                domain.is_verified = True
+                domain.full_clean()
+                domain.save(update_fields=['is_verified'])
+
+                message = f'{domain.domain} has been verified.'
+
+            elif action == 'unverify':
+                if domain.is_primary:
+                    messages.error(
+                        request,
+                        'Remove this domain as primary before unverifying it.'
+                    )
+                    return redirect('platform_owner_manage_domains')
+
+                domain.is_verified = False
+                domain.full_clean()
+                domain.save(update_fields=['is_verified'])
+
+                message = f'{domain.domain} is now unverified.'
+
+            elif action == 'set_primary':
+                if not domain.is_verified:
+                    messages.error(
+                        request,
+                        'Verify this domain before setting it as primary.'
+                    )
+                    return redirect('platform_owner_manage_domains')
+
+                SchoolDomain.objects.filter(
+                    school=domain.school,
+                    is_primary=True
+                ).exclude(id=domain.id).update(is_primary=False)
+
+                domain.is_primary = True
+                domain.full_clean()
+                domain.save(update_fields=['is_primary'])
+
+                message = f'{domain.domain} is now the primary domain.'
+
+            else:
+                messages.error(request, 'Invalid domain action.')
+                return redirect('platform_owner_manage_domains')
+
+            log_school_activity(
+                school=domain.school,
+                user=request.user,
+                action='Domain Updated',
+                description=message
+            )
+
+        messages.success(request, message)
+
+    except ValidationError as error:
+        for message in error.messages:
+            messages.error(request, message)
+
+    return redirect('platform_owner_manage_domains')
+
 
 
 
@@ -3850,16 +4070,57 @@ def platform_owner_manage_domains(request):
         is_active=True
     ).order_by('school_name')
 
+    school_websites = SchoolInfo.objects.filter(
+        is_active=True
+    ).order_by('school_name')
+
+    # Keep your existing POST handling here.
+
+    verified_domains = domains.filter(is_verified=True)
+    unverified_domains = domains.filter(is_verified=False)
+
+    return render(request, 'platform_owner_manage_domains.html', {
+        'domains': domains,
+        'schools': schools,
+        'school_websites': school_websites,
+        'verified_domains_count': verified_domains.count(),
+        'unverified_domains_count': unverified_domains.count(),
+    })
+
+
+
+
+@admin_required
+def platform_owner_manage_domains(request):
+    domains = SchoolDomain.objects.select_related(
+        'school'
+    ).order_by('school__school_name', 'domain')
+
+    schools = SchoolInfo.objects.filter(
+        is_active=True
+    ).order_by('school_name')
+
+    school_websites = SchoolInfo.objects.filter(
+        is_active=True
+    ).order_by('school_name')
+
     if request.method == 'POST':
         school_id = request.POST.get('school')
         domain_name = request.POST.get('domain', '').strip().lower()
 
         if not school_id or not domain_name:
-            messages.error(request, 'Please select a school and enter a domain.')
+            messages.error(
+                request,
+                'Please select a school and enter a domain.'
+            )
             return redirect('platform_owner_manage_domains')
 
         try:
-            school = get_object_or_404(SchoolInfo, id=school_id, is_active=True)
+            school = get_object_or_404(
+                SchoolInfo,
+                id=school_id,
+                is_active=True
+            )
 
             with transaction.atomic():
                 new_domain = SchoolDomain(
@@ -3884,7 +4145,8 @@ def platform_owner_manage_domains(request):
 
             messages.success(
                 request,
-                f'{domain_name} has been added successfully. It is currently unverified.'
+                f'{domain_name} has been added successfully. '
+                'It is currently unverified.'
             )
 
         except ValidationError as error:
@@ -3892,7 +4154,10 @@ def platform_owner_manage_domains(request):
                 messages.error(request, message)
 
         except IntegrityError:
-            messages.error(request, 'This domain has already been registered.')
+            messages.error(
+                request,
+                'This domain has already been registered.'
+            )
 
         return redirect('platform_owner_manage_domains')
 
@@ -3902,99 +4167,10 @@ def platform_owner_manage_domains(request):
     return render(request, 'platform_owner_manage_domains.html', {
         'domains': domains,
         'schools': schools,
+        'school_websites': school_websites,
         'verified_domains_count': verified_domains.count(),
         'unverified_domains_count': unverified_domains.count(),
     })
-
-
-
-
-@admin_required
-def platform_owner_manage_domain_action(request, domain_id):
-    if request.method != 'POST':
-        return redirect('platform_owner_manage_domains')
-
-    action = request.POST.get('action')
-
-    try:
-        with transaction.atomic():
-            domain = get_object_or_404(
-                SchoolDomain.objects.select_for_update(),
-                id=domain_id
-            )
-
-            if action == 'verify':
-                domain.is_verified = True
-                domain.full_clean()
-                domain.save(update_fields=['is_verified'])
-
-                log_action = 'Domain Verified'
-                description = f'The domain {domain.domain} was verified.'
-
-                messages.success(
-                    request,
-                    f'{domain.domain} has been verified.'
-                )
-
-            elif action == 'unverify':
-                domain.is_verified = False
-                domain.is_primary = False
-                domain.full_clean()
-                domain.save(update_fields=['is_verified', 'is_primary'])
-
-                log_action = 'Domain Unverified'
-                description = (
-                    f'The domain {domain.domain} was marked as unverified.'
-                )
-
-                messages.warning(
-                    request,
-                    f'{domain.domain} has been marked as unverified.'
-                )
-
-            elif action == 'set_primary':
-                if not domain.is_verified:
-                    messages.error(
-                        request,
-                        'Verify this domain before setting it as primary.'
-                    )
-                    return redirect('platform_owner_manage_domains')
-
-                SchoolDomain.objects.filter(
-                    school=domain.school,
-                    is_primary=True
-                ).exclude(id=domain.id).update(is_primary=False)
-
-                domain.is_primary = True
-                domain.full_clean()
-                domain.save(update_fields=['is_primary'])
-
-                log_action = 'Primary Domain Changed'
-                description = (
-                    f'{domain.domain} was set as the primary domain.'
-                )
-
-                messages.success(
-                    request,
-                    f'{domain.domain} is now the primary domain.'
-                )
-
-            else:
-                messages.error(request, 'Invalid domain action.')
-                return redirect('platform_owner_manage_domains')
-
-            log_school_activity(
-                school=domain.school,
-                user=request.user,
-                action=log_action,
-                description=description
-            )
-
-    except ValidationError as error:
-        messages.error(request, error)
-
-    return redirect('platform_owner_manage_domains')
-
 
 
 

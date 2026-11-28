@@ -1,0 +1,290 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ school.school_name }}</title>
+
+    <meta name="description" content="{{ school.school_description|default:school.school_name }}">
+
+    <link rel="stylesheet" href="{% static 'school_website.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <a href="#" class="school-brand">
+            {% if school.school_logo_url %}
+                <img src="{{ school.school_logo_url }}" alt="{{ school.school_name }} Logo">
+            {% endif %}
+            <div>
+                <h2>{{ school.school_name }}</h2>
+
+                {% if school.school_motto %}
+                    <span>{{ school.school_motto }}</span>
+                {% endif %}
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+
+            {% if school.school_description or school.mission or school.vision %}
+                <a href="#about">About</a>
+            {% endif %}
+
+            {% if school.school_achievements %}
+                <a href="#achievements">Achievements</a>
+            {% endif %}
+
+            {% if school.school_facilities %}
+                <a href="#facilities">Facilities</a>
+            {% endif %}
+
+            {% if school.admission_information %}
+                <a href="#admissions">Admissions</a>
+            {% endif %}
+
+            {% if school.school_address or school.school_email or school.school_phone %}
+                <a href="#contact">Contact</a>
+            {% endif %}
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            {% if school.school_image_url %}
+                <div class="hero-image">
+                    <img src="{{ school.school_image_url }}" alt="{{ school.school_name }} campus">
+                </div>
+            {% endif %}            <
+            div class="hero-overlay"></>
+
+            <div class="hero-content">
+
+                <span class="welcome">WELCOME TO</span>
+
+                <h1>{{ school.school_name }}</h1>
+
+                {% if school.school_motto %}
+                    <p class="hero-motto">{{ school.school_motto }}</p>
+                {% endif %}
+
+                {% if school.school_description %}
+                    <p>{{ school.school_description }}</p>
+                {% endif %}
+
+                {% if school.school_type or school.founded_year %}
+                    <div class="school-meta">
+                        {% if school.school_type %}
+                            <span>{{ school.school_type }} School</span>
+                        {% endif %}
+
+                        {% if school.founded_year %}
+                            <span>Established {{ school.founded_year }}</span>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                <a href="#about" class="primary-button">
+                    Discover Our School
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        {% if school.school_description or school.mission or school.vision %}
+        <section class="about section" id="about">
+
+            <div class="section-heading">
+                <span class="section-label">GET TO KNOW US</span>
+                <h2>About {{ school.school_name }}</h2>
+            </div>
+
+            {% if school.school_description %}
+                <div class="about-description">
+                    <p>{{ school.school_description|linebreaksbr }}</p>
+                </div>
+            {% endif %}
+
+            <div class="about-cards">
+
+                {% if school.mission %}
+                    <div class="info-card">
+                        <div class="card-icon">◎</div>
+                        <h3>Our Mission</h3>
+                        <p>{{ school.mission|linebreaksbr }}</p>
+                    </div>
+                {% endif %}
+
+                {% if school.vision %}
+                    <div class="info-card">
+                        <div class="card-icon">✦</div>
+                        <h3>Our Vision</h3>
+                        <p>{{ school.vision|linebreaksbr }}</p>
+                    </div>
+                {% endif %}
+
+            </div>
+        </section>
+        {% endif %}
+
+
+        <!-- ACHIEVEMENTS -->
+        {% if school.school_achievements %}
+        <section class="achievements section" id="achievements">
+
+            <div class="section-heading">
+                <span class="section-label">OUR PROGRESS</span>
+                <h2>Our Achievements</h2>
+            </div>
+
+            <div class="content-card">
+                <p>{{ school.school_achievements|linebreaksbr }}</p>
+            </div>
+
+        </section>
+        {% endif %}
+
+
+        <!-- FACILITIES -->
+        {% if school.school_facilities %}
+        <section class="facilities section" id="facilities">
+
+            <div class="section-heading">
+                <span class="section-label">OUR ENVIRONMENT</span>
+                <h2>School Facilities</h2>
+            </div>
+
+            <div class="content-card">
+                <p>{{ school.school_facilities|linebreaksbr }}</p>
+            </div>
+
+        </section>
+        {% endif %}
+
+
+        <!-- ADMISSIONS -->
+        {% if school.admission_information %}
+        <section class="admissions section" id="admissions">
+
+            <div class="section-heading">
+                <span class="section-label">JOIN OUR COMMUNITY</span>
+                <h2>Admission Information</h2>
+            </div>
+
+            <div class="content-card">
+                <p>{{ school.admission_information|linebreaksbr }}</p>
+            </div>
+
+        </section>
+        {% endif %}
+
+
+        <!-- CONTACT -->
+        {% if school.school_address or school.school_email or school.school_phone or school.school_website %}
+        <section class="contact section" id="contact">
+
+            <div class="section-heading">
+                <span class="section-label">GET IN TOUCH</span>
+                <h2>Contact Our School</h2>
+            </div>
+
+            <div class="contact-grid">
+
+                {% if school.school_address %}
+                    <div class="contact-card">
+                        <h3>Our Address</h3>
+                        <p>{{ school.school_address|linebreaksbr }}</p>
+                    </div>
+                {% endif %}
+
+                {% if school.school_email %}
+                    <div class="contact-card">
+                        <h3>Email Address</h3>
+                        <a href="mailto:{{ school.school_email }}">
+                            {{ school.school_email }}
+                        </a>
+                    </div>
+                {% endif %}
+
+                {% if school.school_phone %}
+                    <div class="contact-card">
+                        <h3>Phone Number</h3>
+                        <a href="tel:{{ school.school_phone }}">
+                            {{ school.school_phone }}
+                        </a>
+                    </div>
+                {% endif %}
+
+                {% if school.school_website %}
+                    <div class="contact-card">
+                        <h3>Official Website</h3>
+                        <a href="{{ school.school_website }}" target="_blank" rel="noopener noreferrer">
+                            Visit Website
+                        </a>
+                    </div>
+                {% endif %}
+
+            </div>
+        </section>
+        {% endif %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                {% if school.school_logo %}
+                    <img src="{{ school.school_logo.url }}" alt="{{ school.school_name }} Logo">
+                {% endif %}
+
+                <h3>{{ school.school_name }}</h3>
+
+                {% if school.school_motto %}
+                    <p>{{ school.school_motto }}</p>
+                {% endif %}
+            </div>
+
+            <div class="footer-contact">
+                {% if school.school_address %}
+                    <p>{{ school.school_address }}</p>
+                {% endif %}
+
+                {% if school.school_email %}
+                    <p>{{ school.school_email }}</p>
+                {% endif %}
+
+                {% if school.school_phone %}
+                    <p>{{ school.school_phone }}</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; {% now "Y" %} {{ school.school_name }}.
+                All rights reserved.
+            </p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
