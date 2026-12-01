@@ -53,6 +53,7 @@
             {% if school.school_address or school.school_email or school.school_phone %}
                 <a href="#contact">Contact</a>
             {% endif %}
+            <a href="{% url 'school_role' school.slug %}">Login</a>
         </nav>
     </header>
 

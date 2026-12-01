@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Teacher Dashboard</title>
+    <title>{{ school.school_name }} | Teacher Portal</title>
 
     <link rel="stylesheet" href="{% static 'teacher_dashboard.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -20,8 +20,13 @@
     <aside class="sidebar">
 
         <div class="logo">
-            <i class="fas fa-graduation-cap"></i>
-            <h2>Teacher Portal</h2>
+            {% if school.school_logo_url %}
+                <img src="{{ school.school_logo_url }}" alt="{{ school.school_name }} Logo">
+            {% else %}
+                <i class="fas fa-graduation-cap"></i>
+            {% endif %}
+
+            <h2>{{ school.school_name }}</h2>
         </div>
 
         <nav class="sidebar-nav">
@@ -45,10 +50,12 @@
                 <i class="fas fa-file-lines"></i>
                 <span>Manage Results</span>
             </a>
+
             <a href="{% url 'teacher_view_results' %}">
                 <i class="fas fa-file-lines"></i>
                 <span>View Results</span>
             </a>
+
             <a href="{% url 'teacher_timetable' %}">
                 <i class="fas fa-calendar-days"></i>
                 <span>Timetable</span>
@@ -79,7 +86,7 @@
 
             <div>
                 <h2>Dashboard</h2>
-                <p>Welcome to your teacher portal</p>
+                <p>{{ school.school_name }} Teacher Dashboard</p>
             </div>
 
             <div class="teacher-profile">
@@ -125,7 +132,7 @@
 
                 <div>
                     <span>My Students</span>
-                    <h3>View Students</h3>
+                    <h3>{{ students_count }}</h3>
                 </div>
             </div>
 
@@ -148,8 +155,8 @@
                 </div>
 
                 <div>
-                    <span>Results</span>
-                    <h3>Manage Results</h3>
+                    <span>Subjects</span>
+                    <h3>{{ subjects_count }}</h3>
                 </div>
             </div>
 
@@ -248,7 +255,7 @@
 
         <!-- FOOTER -->
         <footer>
-            <p>&copy; 2026 Student Management System. All rights reserved.</p>
+            <p>&copy; {% now "Y" %} {{ school.school_name }}. All rights reserved.</p>
         </footer>
 
     </main>
@@ -257,3 +264,4 @@
 
 </body>
 </html>
+```

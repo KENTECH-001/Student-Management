@@ -31,25 +31,25 @@ body {
 .logo {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 10px;
     padding-bottom: 40px;
-}
-
-.logo i {
-    font-size: 25px;
+    min-width: 0;
 }
 
 .logo h2 {
-    font-size: 20px;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+    min-width: 0;
 }
 
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    border-radius: 8px;
+    flex-shrink: 0;
 }
-
 .sidebar a {
     display: flex;
     align-items: center;
@@ -346,8 +346,8 @@ footer {
 
     .logo {
         padding-bottom: 15px;
-    }
-
+        justify-content: flex-start;
+    }    
     .sidebar-nav {
         flex-direction: row;
         overflow-x: auto;

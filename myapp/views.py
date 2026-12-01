@@ -103,8 +103,25 @@ def contact(request):
     return render(request, 'contact.html')
 
 
+
+
+
 def role(request):
     return render(request, 'role.html')
+
+
+
+
+
+def school_role(request, slug):
+    school = get_object_or_404(
+        SchoolInfo,
+        slug=slug,
+        is_active=True
+    )
+    return render(request, 'role.html', {
+        'school': school
+    })
 
 
 
@@ -551,13 +568,19 @@ def register_student(request):
         request.session.pop('verification_passed', None)
 
         messages.success(request, 'Account created successfully!')
-        return redirect('login_student')
+        return redirect('student_login')
 
     return render(request, 'register_student.html')
 
 
 
-def school_student_login(request):
+def student_login(request, slug):
+    school = get_object_or_404(
+        SchoolInfo,
+        slug=slug,
+        is_active=True
+    )
+
     if request.method == 'POST':
         username = request.POST.get('student_id')
         password = request.POST.get('password')
@@ -568,19 +591,36 @@ def school_student_login(request):
         )
 
         if user is not None:
+
             if hasattr(user, 'student_login'):
+
+                student = user.student_login.student
+
+                if student.school_id != school.id:
+                    messages.error(
+                        request,
+                        'This student account does not belong to this school.'
+                    )
+                    return redirect('student_login', slug=slug)
+
                 auth.login(request, user)
+
                 return redirect('student_dashboard')
 
             messages.error(
                 request,
                 'This account is not a student account!'
             )
-            return redirect('school_student_login')
+            return redirect('student_login', slug=slug)
 
         messages.error(request, 'Invalid Credentials')
-        return redirect('school_student_login')
-    return render(request, 'school_student_login.html')
+        return redirect('student_login', slug=slug)
+
+    return render(request, 'student_login.html', {
+        'school': school
+    })
+
+
 
 
 
@@ -614,7 +654,6 @@ def new_student(request):
             request,
             'You have successfully added the student!'
         )
-
         return redirect('admin_dashboard')
 
     return render(request, 'new_student.html')
@@ -622,7 +661,13 @@ def new_student(request):
 
 
 
-def school_teacher_login(request):
+def teacher_login(request, slug):
+    school = get_object_or_404(
+        SchoolInfo,
+        slug=slug,
+        is_active=True
+    )
+
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
@@ -633,20 +678,36 @@ def school_teacher_login(request):
         )
 
         if user is not None:
+
             if hasattr(user, 'teacher'):
+
+                teacher = user.teacher
+
+                if teacher.school_id != school.id:
+                    messages.error(
+                        request,
+                        'This teacher account does not belong to this school.'
+                    )
+                    return redirect('teacher_login', slug=slug)
+
                 auth.login(request, user)
+
                 return redirect('teacher_dashboard')
 
             messages.error(
                 request,
                 'This account is not a teacher account!'
             )
-            return redirect('school_teacher_login')
+            return redirect('teacher_login', slug=slug)
 
         messages.error(request, 'Invalid credentials!')
-        return redirect('school_teacher_login')
+        return redirect('teacher_login', slug=slug)
 
-    return render(request, 'school_teacher_login.html')
+    return render(request, 'teacher_login.html', {
+        'school': school
+    })
+
+
 
 
 
@@ -1765,6 +1826,7 @@ def create_school_subscription(request):
 
 
 
+
 @admin_required
 def create_school_admin(request):
     schools = SchoolInfo.objects.filter(
@@ -1779,7 +1841,10 @@ def create_school_admin(request):
         email = request.POST.get('email', '').strip().lower()
 
         if not school_id or not username or not email:
-            messages.error(request, 'Please complete all required fields.')
+            messages.error(
+                request,
+                'Please complete all required fields.'
+            )
             return redirect('create_school_admin')
 
         if User.objects.filter(username=username).exists():
@@ -1796,6 +1861,8 @@ def create_school_admin(request):
         )
 
         temporary_password = secrets.token_urlsafe(12)
+
+        user = None
 
         try:
             with transaction.atomic():
@@ -1814,34 +1881,62 @@ def create_school_admin(request):
                 school_admin.full_clean()
                 school_admin.save()
 
-                send_mail(
-                    subject='Your EduManage School Admin Account',
-                    message=(
-                        f'Hello,\n\n'
-                        f'Your School Admin account has been created.\n\n'
-                        f'School: {school.school_name}\n'
-                        f'Username: {username}\n'
-                        f'Temporary Password: {temporary_password}\n\n'
-                        f'Please log in using these details and change '
-                        f'your password before accessing your dashboard.\n\n'
-                        f'Please keep your login details private.'
-                    ),
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[email],
-                    fail_silently=False
-                )
+            # Send credentials through the existing Brevo API
+            url = "https://api.brevo.com/v3/smtp/email"
 
-                log_school_activity(
-                    school=school,
-                    user=request.user,
-                    action='School Administrator Created',
-                    description=(
-                        f'An administrator account was created for '
-                        f'{username} ({email}). Login details were sent.'
-                    )
+            headers = {
+                "accept": "application/json",
+                "api-key": settings.BREVO_API_KEY,
+                "content-type": "application/json"
+            }
+
+            data = {
+                "sender": {
+                    "name": school.school_name,
+                    "email": settings.DEFAULT_FROM_EMAIL
+                },
+                "to": [
+                    {"email": email}
+                ],
+                "subject": f"Your School Admin Account - {school.school_name}",
+                "textContent": (
+                    f"Hello,\n\n"
+                    f"Your School Admin account has been created.\n\n"
+                    f"School: {school.school_name}\n"
+                    f"Username: {username}\n"
+                    f"Temporary Password: {temporary_password}\n\n"
+                    f"Please log in using these details and change "
+                    f"your password before accessing your dashboard.\n\n"
+                    f"Please keep your login details private."
                 )
+            }
+
+            if not settings.BREVO_API_KEY or not settings.DEFAULT_FROM_EMAIL:
+                raise ValueError("Email configuration is missing.")
+
+            response = requests.post(
+                url,
+                headers=headers,
+                json=data,
+                timeout=20
+            )
+
+            response.raise_for_status()
+
+            log_school_activity(
+                school=school,
+                user=request.user,
+                action='School Administrator Created',
+                description=(
+                    f'An administrator account was created for '
+                    f'{username} ({email}). Login details were sent.'
+                )
+            )
 
         except ValidationError as error:
+            if user:
+                user.delete()
+
             for message in error.messages:
                 messages.error(request, message)
 
@@ -1852,13 +1947,43 @@ def create_school_admin(request):
                 'email or school assignment conflicts with an existing record.'
             )
 
-        except Exception:
+        except requests.RequestException as error:
+            if user:
+                user.delete()
+
+            print("School Admin email error:", error)
+
+            if error.response is not None:
+                print("Brevo response:", error.response.text)
+
             messages.error(
                 request,
-                'Account creation or email delivery failed. Please try again.'
+                'The account email could not be delivered. '
+                'Please try creating the account again.'
+            )
+
+        except Exception as error:
+            if user:
+                user.delete()
+
+            print("School Admin creation error:", error)
+
+            messages.error(
+                request,
+                'Account creation failed. Please try again.'
             )
 
         else:
+            log_school_activity(
+                school=school,
+                user=request.user,
+                action='School Administrator Created',
+                description=(
+                    f'An administrator account was created for '
+                    f'{username} ({email}). Login details were sent.'
+                )
+            )
+
             messages.success(
                 request,
                 'School Admin account created and login details sent successfully!'
@@ -1876,7 +2001,13 @@ def create_school_admin(request):
 
 
 
-def school_admin_login(request):
+def school_admin_login(request, slug):
+    school = get_object_or_404(
+        SchoolInfo,
+        slug=slug,
+        is_active=True
+    )
+
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
@@ -1902,14 +2033,22 @@ def school_admin_login(request):
                         request,
                         'Your administrator account is currently inactive. Please contact the platform owner.'
                     )
-                    return redirect('school_admin_login')
+                    return redirect('school_admin_login', slug=slug)
 
                 if not school_admin.school.is_active:
                     messages.error(
                         request,
                         'This school account is currently inactive.'
                     )
-                    return redirect('school_admin_login')
+                    return redirect('school_admin_login', slug=slug)
+
+                # Confirm the admin belongs to the selected school
+                if school_admin.school_id != school.id:
+                    messages.error(
+                        request,
+                        'This administrator account does not belong to this school.'
+                    )
+                    return redirect('school_admin_login', slug=slug)
 
                 auth.login(request, user)
 
@@ -1922,13 +2061,14 @@ def school_admin_login(request):
                 request,
                 'This account is not a school administrator account.'
             )
-            return redirect('school_admin_login')
+            return redirect('school_admin_login', slug=slug)
 
         messages.error(request, 'Invalid credentials!')
-        return redirect('school_admin_login')
+        return redirect('school_admin_login', slug=slug)
 
-    return render(request, 'school_admin_login.html')
-
+    return render(request, 'school_admin_login.html', {
+        'school': school
+    })
 
 
 
@@ -2020,7 +2160,7 @@ def student_required(view_func):
             and hasattr(user, 'student_login')
             and user.student_login.student.school.is_active
         ),
-        login_url='login_student'
+        login_url='student_login'
     )(view_func)
 
 
@@ -2036,14 +2176,18 @@ def school_admin_dashboard(request):
     teachers = Teacher.objects.filter(school=school).count()
     classes = SchoolClass.objects.filter(school=school).count()
 
+    recent_students = Student.objects.filter(
+        school=school
+    ).order_by('-id')[:5]
+
     return render(request, 'school_admin_dashboard.html', {
         'school': school,
         'school_admin': school_admin,
         'students_count': students,
         'teachers_count': teachers,
-        'classes_count': classes
+        'classes_count': classes,
+        'recent_students': recent_students,
     })
-
 
 
 
@@ -3231,7 +3375,6 @@ def student_dashboard(request):
     }
 
     return render(request, 'student_dashboard.html', context)
-
 
 
 

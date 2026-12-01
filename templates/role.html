@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Select Your Role | School Portal</title>
+    <title>Select Your Role | {{ school.school_name|default:"School Portal" }}</title>
 
     <link rel="stylesheet" href="{% static 'role.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -35,7 +35,9 @@
 
             <div class="intro">
 
-                <span class="intro-label">WELCOME TO YOUR SCHOOL PORTAL</span>
+                <span class="intro-label">
+                    WELCOME TO {{ school.school_name|upper|default:"YOUR SCHOOL PORTAL" }}
+                </span>
 
                 <h1>How would you like to <span>continue?</span></h1>
 
@@ -51,7 +53,7 @@
 
 
                 <!-- School Admin -->
-                <a href="{% url 'school_admin_login' %}" class="role-card">
+                <a href="{% url 'school_admin_login' school.slug %}" class="role-card">
 
                     <div class="role-icon admin-icon">
                         <svg viewBox="0 0 24 24" fill="none">
@@ -86,7 +88,7 @@
 
 
                 <!-- Teacher -->
-                <a href="{% url 'school_teacher_login' %}" class="role-card">
+                <a href="{% url 'teacher_login' school.slug %}" class="role-card">
 
                     <div class="role-icon teacher-icon">
                         <svg viewBox="0 0 24 24" fill="none">
@@ -124,7 +126,7 @@
 
 
                 <!-- Student -->
-                <a href="{% url 'school_student_login' %}" class="role-card">
+                <a href="{% url 'student_login' school.slug %}" class="role-card">
 
                     <div class="role-icon student-icon">
                         <svg viewBox="0 0 24 24" fill="none">
@@ -177,7 +179,7 @@
 
         <footer class="page-footer">
 
-            <p>© 2026 {{ school.school_name|default:"School Portal" }}. All rights reserved.</p>
+            <p>© {% now "Y" %} {{ school.school_name|default:"School Portal" }}. All rights reserved.</p>
 
             <span>Powered by EduManage</span>
 
@@ -187,3 +189,4 @@
 
 </body>
 </html>
+```

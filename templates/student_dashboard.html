@@ -6,7 +6,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard</title>
+
+    <title>{{ school.school_name }} | Student Portal</title>
 
     <link rel="stylesheet" href="{% static 'student_dashboard.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -18,7 +19,12 @@
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="logo">
-                <h2>Student Portal</h2>
+                {% if school.school_logo_url %}
+                    <img src="{{ school.school_logo_url }}" alt="{{ school.school_name }} Logo">
+                {% else %}
+                    <i class="fas fa-graduation-cap"></i>
+                {% endif %}
+                <h2>{{ school.school_name }}</h2>
             </div>
 
             <nav>
@@ -27,11 +33,11 @@
                     Dashboard
                 </a>
 
-                <a href="#">
+                <a href="{% url 'student_profile' %}">
                     <i class="fas fa-user"></i>
                     My Profile
                 </a>
-                
+
                 <a href="{% url 'student_view_results' %}">
                     <i class="fas fa-graduation-cap"></i>
                     My Results
@@ -49,7 +55,6 @@
             </nav>
         </aside>
 
-
         <!-- Main Content -->
         <main class="main-content">
 
@@ -57,22 +62,20 @@
             <header class="topbar">
                 <div>
                     <h2>Dashboard</h2>
-                    <p>Welcome to your student portal</p>
+                    <p>{{ school.school_name }} Student Portal</p>
                 </div>
 
                 <div class="student-info">
                     <i class="fas fa-user-circle"></i>
-                    <span>Student</span>
+                    <span>{{ student.firstName }} {{ student.surname }}</span>
                 </div>
             </header>
 
-
             <!-- Welcome Section -->
             <section class="welcome-section">
-                <h1>Welcome Back {{student.firstName}}{{student.surname}}!</h1>
+                <h1>Welcome Back, {{ student.firstName }}!</h1>
                 <p>Manage your academic activities from your dashboard.</p>
             </section>
-
 
             <!-- Dashboard Cards -->
             <section class="dashboard-cards">
@@ -84,7 +87,7 @@
                     <div>
                         <h3>My Profile</h3>
                         <p>View your personal information</p>
-                        <a href="{% student_profile %}">View Profile</a>
+                        <a href="{% url 'student_profile' %}">View Profile</a>
                     </div>
                 </div>
 
@@ -94,8 +97,18 @@
                     </div>
                     <div>
                         <h3>My Results</h3>
-                        <p>View your academic performance</p>
+                        <p>{{ results_count }} result record{{ results_count|pluralize }}</p>
                         <a href="{% url 'student_view_results' %}">View Results</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon green">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h3>Attendance</h3>
+                        <p>{{ attendance_count }} attendance record{{ attendance_count|pluralize }}</p>
                     </div>
                 </div>
 
@@ -112,7 +125,6 @@
 
             </section>
 
-
             <!-- Student Details -->
             <section class="student-details">
                 <h2>Student Information</h2>
@@ -120,28 +132,28 @@
                 <div class="details-grid">
                     <div>
                         <span>Student ID</span>
-                        <p>{{student.student-id}}</p>
+                        <p>{{ student.student_id }}</p>
                     </div>
 
                     <div>
                         <span>Student Name</span>
-                        <p>{{student.firstName}}{{student.surname}}{{student.middleName}}</p>
+                        <p>{{ student.firstName }} {{ student.surname }} {{ student.middleName }}</p>
                     </div>
 
                     <div>
                         <span>Class</span>
-                        <p>{{student.assigned_class}}</p>
+                        <p>{{ student.assigned_class }}</p>
                     </div>
 
                     <div>
                         <span>Email Address</span>
-                        <p>{{student.email}}</p>
+                        <p>{{ student.email }}</p>
                     </div>
                 </div>
             </section>
 
             <footer>
-                <p>&copy; 2026 Student Management System. All rights reserved.</p>
+                <p>&copy; {% now "Y" %} {{ school.school_name }}. All rights reserved.</p>
             </footer>
 
         </main>
@@ -150,4 +162,3 @@
 
 </body>
 </html>
-```

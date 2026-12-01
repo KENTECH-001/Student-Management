@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ school.school_name }} | EduManage</title>
+    <title>{{ school.school_name }} | School Portal</title>
 
     <link rel="stylesheet" href="{% static 'school_admin_dashboard.css' %}">
 </head>
@@ -20,9 +20,17 @@
     <aside class="sidebar">
 
         <div class="brand">
-            <h2>Edu<span>Manage</span></h2>
-            <small>SCHOOL MANAGEMENT</small>
-        </div>
+            <div class="brand">
+                {% if school.school_logo_url %}
+                    <img src="{{ school.school_logo_url }}" alt="{{ school.school_name }} Logo">
+                {% endif %}
+
+                <div>
+                    <h2>{{ school.school_name }}</h2>
+                    <small>SCHOOL MANAGEMENT SYSTEM</small>
+                </div>
+            </div>       
+         </div>
 
         <div class="school-label">
             <span class="school-dot"></span>
@@ -150,7 +158,7 @@
             </div>
 
             <div class="welcome-decoration">
-                <span>EDUMANAGE</span>
+                <span>{{school.school_name}}</span>
             </div>
 
         </section>
@@ -383,9 +391,12 @@
                 <div class="school-overview">
 
                     <div class="overview-logo">
-                        {{ school.school_name|first|upper }}
+                        {% if school.school_logo_url %}
+                            <img src="{{ school.school_logo_url }}" alt="{{ school.school_name }} Logo">
+                        {% else %}
+                            {{ school.school_name|first|upper }}
+                        {% endif %}
                     </div>
-
                     <h3>{{ school.school_name }}</h3>
 
                     <span class="school-status">
@@ -417,10 +428,9 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>© 2026 EduManage. All rights reserved.</p>
-            <span>School Management Platform</span>
+            <span>© {% now "Y" %} {{ school.school_name }}. All rights reserved.</span>
+            <span>{{ school.school_name }} Management System</span>
         </footer>
-
     </main>
 
 </div>

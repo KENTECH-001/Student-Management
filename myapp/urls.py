@@ -16,6 +16,7 @@ urlpatterns = [
     path('how_it_works', views.how_it_works, name='how_it_works'),
     path('contact', views.contact, name='contact'),
     path('schools/<slug:slug>/', views.school_website, name='school_website'),
+    path('schools/<slug:slug>/role/', views.school_role, name='school_role'),
 
     # PLATFORM OWNER AUTHENTICATION
 
@@ -61,15 +62,12 @@ urlpatterns = [
     path('student/confirm-id/', views.confirm_student_id, name='confirm_student_id'),
     path('student/verify/', views.verify_student, name='verify_student'),
     path('student/register/', views.register_student, name='register_student'),
-    path('student/login/', views.school_student_login, name='login_student'),
+    path('schools/<slug:slug>/student/login/', views.student_login, name='student_login'),
 
 
     # TEACHER LOGIN
 
-    path(
-    'teacher/login/',
-    views.school_teacher_login,
-    name='teacher_login'),
+    path('schools/<slug:slug>/teacher/login/', views.teacher_login, name='teacher_login'),
 
 
     # SCHOOL APPLICATION MANAGEMENT
@@ -116,10 +114,10 @@ urlpatterns = [
 
     #CREATING THE SCHOOL ADMIN 
     path('platform-owner/create-school-admin/', views.create_school_admin, name='create_school_admin'),
-    path('school-admin/change-password/', views.change_school_admin_password, name='change_school_admin_password'),
     # SCHOOL ADMIN LOGIN
 
-    path('school-admin/login/', views.school_admin_login, name='school_admin_login'),
+    path('schools/<slug:slug>/school-admin/login/', views.school_admin_login, name='school_admin_login'),
+
 
 
     # SCHOOL ADMIN DASHBOARD
